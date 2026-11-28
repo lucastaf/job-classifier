@@ -6,6 +6,7 @@ import { Plus, PlusCircle } from "lucide-react";
 import { Button } from "@/ui/button";
 import JobCreateButton from "./_components/job-create-button";
 import { JobsKanban } from "@/components/jobs/kanban/job-kanban";
+import KanbanEditButton from "./_components/kanban-edit-button";
 
 export const Route = createFileRoute("/jobs/")({
   component: RouteComponent,
@@ -20,6 +21,7 @@ function RouteComponent() {
           <TabsTrigger value="list">List</TabsTrigger>
         </TabsList>
         <div className="flex flex-1 justify-end">
+          <KanbanEditButton />
           <JobCreateButton />
         </div>
       </div>
