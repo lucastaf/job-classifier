@@ -1,10 +1,6 @@
 "use client";
 
-import {
-  Kanban,
-  KanbanBoard,
-  KanbanOverlay
-} from "@/components/reui/kanban";
+import { Kanban, KanbanBoard, KanbanOverlay } from "@/components/reui/kanban";
 import { useEffect, useMemo, useState } from "react";
 
 import {
@@ -18,17 +14,6 @@ import TaskColumn from "./task-column";
 export function JobsKanban() {
   const kanbanData = useKanbanControllerGetJobsKanban();
   const { mutateAsync: moveJob } = useJobsControllerUpdateJob();
-  
-  const columnsLabelsMemo = useMemo<Record<string, string>>(() => {
-    if (kanbanData.data?.data) {
-      const returnValue: Record<string, string> = {};
-      kanbanData.data.data.forEach((column) => {
-        returnValue[column.id] = column.columnName;
-      });
-      return returnValue;
-    }
-    return {};
-  }, [kanbanData]);
 
   const columnsMemo = useMemo<Record<string, KanbanJob[]> | undefined>(() => {
     if (kanbanData.data?.data) {
@@ -39,6 +24,11 @@ export function JobsKanban() {
       return returnValue;
     }
     return undefined;
+  }, [kanbanData]);
+
+  const orderedKanban = useMemo(() => {
+    if (!kanbanData.data?.data) return [];
+    return kanbanData.data.data.sort((a, b) => a.position - b.position);
   }, [kanbanData]);
 
   const [columns, setColumns] = useState<Record<string, KanbanJob[]>>(
@@ -74,15 +64,19 @@ export function JobsKanban() {
       }}
       getItemValue={(item) => String(item.id)}
     >
-      <KanbanBoard className="grid auto-rows-fr grid-cols-3">
-        {Object.entries(columns).map(([columnValue, tasks]) => (
-          <TaskColumn
-            label={columnsLabelsMemo[columnValue]}
-            key={columnValue}
-            value={columnValue}
-            tasks={tasks}
-          />
-        ))}
+      <KanbanBoard className={`grid auto-rows-fr grid-cols-${orderedKanban.length}`}>
+        {orderedKanban?.map((column) => {
+          if (!columns[column.id]) return;
+          return (
+            <TaskColumn
+              disableReorder={true}
+              label={column.columnName}
+              key={column.id}
+              value={String(column.id)}
+              tasks={columns[column.id]}
+            />
+          );
+        })}
       </KanbanBoard>
       <KanbanOverlay className="bg-muted/10 rounded-md border-2 border-dashed" />
     </Kanban>

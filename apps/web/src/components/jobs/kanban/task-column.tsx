@@ -19,6 +19,7 @@ interface TaskColumnProps extends Omit<
   tasks: KanbanJob[];
   label?: string;
   isOverlay?: boolean;
+  disableReorder?: boolean;
 }
 
 export default function TaskColumn({
@@ -26,6 +27,7 @@ export default function TaskColumn({
   tasks,
   isOverlay,
   label,
+  disableReorder,
   ...props
 }: TaskColumnProps) {
   const realLabel = label ?? value;
@@ -37,13 +39,15 @@ export default function TaskColumn({
             <span className="text-sm font-semibold">{realLabel}</span>
             <Badge variant="outline">{tasks.length}</Badge>
           </div>
-          <KanbanColumnHandle
-            render={(props) => (
-              <Button {...props} size="icon-xs" variant="ghost">
-                <GripVerticalIcon />
-              </Button>
-            )}
-          />
+          {!disableReorder && (
+            <KanbanColumnHandle
+              render={(props) => (
+                <Button {...props} size="icon-xs" variant="ghost">
+                  <GripVerticalIcon />
+                </Button>
+              )}
+            />
+          )}
         </CardHeader>
         <CardContent>
           <KanbanColumnContent value={value} className="flex flex-col gap-2.5">
