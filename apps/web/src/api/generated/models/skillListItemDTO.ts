@@ -5,12 +5,13 @@
  * Documentação da API
  * OpenAPI spec version: 1.0
  */
-import type { SkillListItemDTOSkillsGroup } from './skillListItemDTOSkillsGroup';
+import type { SkillsSkillGroup } from './skillsSkillGroup';
 
 export interface SkillListItemDTO {
   createdAt: string;
   name: string;
   rating: number;
   id: number;
-  skillsGroup: SkillListItemDTOSkillsGroup;
+  /** @nullable */
+  skillsGroup: SkillsSkillGroup | null;
 }

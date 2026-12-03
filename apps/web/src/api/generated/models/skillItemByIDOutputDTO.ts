@@ -5,7 +5,7 @@
  * Documentação da API
  * OpenAPI spec version: 1.0
  */
-import type { SkillItemByIDOutputDTOSkillsGroup } from './skillItemByIDOutputDTOSkillsGroup';
+import type { SkillsSkillGroup } from './skillsSkillGroup';
 
 export interface SkillItemByIDOutputDTO {
   annotations: string;
@@ -13,7 +13,8 @@ export interface SkillItemByIDOutputDTO {
   name: string;
   rating: number;
   id: number;
-  skillsGroup: SkillItemByIDOutputDTOSkillsGroup;
+  /** @nullable */
+  skillsGroup: SkillsSkillGroup | null;
   jobSkills: string[];
   skillsHistories: string[];
 }

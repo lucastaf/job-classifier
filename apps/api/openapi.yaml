@@ -380,6 +380,18 @@ components:
       bearerFormat: JWT
       type: http
   schemas:
+    SkillsSkillGroup:
+      type: object
+      properties:
+        id:
+          type: number
+          example: 1
+        name:
+          type: string
+          example: Programming language
+      required:
+        - id
+        - name
     SkillListItemDTO:
       type: object
       properties:
@@ -396,10 +408,13 @@ components:
         id:
           type: number
         skillsGroup:
-          type: object
           example: &a2
             id: 1
             name: Programming language
+          nullable: true
+          type: object
+          allOf:
+            - $ref: "#/components/schemas/SkillsSkillGroup"
       required:
         - createdAt
         - name
@@ -425,8 +440,11 @@ components:
         id:
           type: number
         skillsGroup:
-          type: object
           example: *a2
+          nullable: true
+          type: object
+          allOf:
+            - $ref: "#/components/schemas/SkillsSkillGroup"
         jobSkills:
           type: array
           items:

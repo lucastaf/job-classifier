@@ -1,3 +1,4 @@
+import { useSkillsControllerListSkills } from "@/api/generated";
 import { Rating } from "@/components/reui/rating";
 import {
   Table,
@@ -8,9 +9,14 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Button } from "@/ui/button";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { format } from "date-fns";
 import { Pencil } from "lucide-react";
 
 export default function SkillsList() {
+  const skills = useSkillsControllerListSkills();
+  const navigate = useNavigate();
+
   return (
     <Table>
       <TableHeader>
@@ -19,24 +25,30 @@ export default function SkillsList() {
           <TableHead>Category</TableHead>
           <TableHead>Rating</TableHead>
           <TableHead className="text-right">Created At</TableHead>
-          <TableHead className="text-right w-20">Actions</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
-        <TableRow>
-          <TableCell className="font-medium">Javascript</TableCell>
-          <TableCell className="font-medium">Programming Language</TableCell>
-          <TableCell>
-            <Rating rating={5} />
-          </TableCell>
-          <TableCell className="text-right">10/10/2026 10:30</TableCell>
-          <TableCell className="text-right">
-            {" "}
-            <Button className="cursor-pointer" size="icon-sm">
-              <Pencil />
-            </Button>{" "}
-          </TableCell>
-        </TableRow>
+        {skills.data?.data.map((skill) => (
+          <TableRow
+            className="cursor-pointer"
+            onClick={() => {
+              navigate({ to: `/skills/${skill.id}` });
+            }}
+          >
+            <Link to={`/skills/${skill.id}`}>
+              <TableCell className="font-medium">{skill.name}</TableCell>
+            </Link>
+            <TableCell className="font-medium">
+              {skill.skillsGroup?.name}
+            </TableCell>
+            <TableCell>
+              <Rating rating={skill.rating} />
+            </TableCell>
+            <TableCell className="text-right">
+              {format(skill.createdAt, "dd/MM/yyyy hh:mm")}
+            </TableCell>
+          </TableRow>
+        ))}
       </TableBody>
     </Table>
   );

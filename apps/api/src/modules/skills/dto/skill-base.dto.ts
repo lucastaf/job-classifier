@@ -1,5 +1,6 @@
-import { ApiProperty } from "@nestjs/swagger";
+import { ApiProperty, PickType } from "@nestjs/swagger";
 import { IsDateString, IsInt, IsNotEmpty, IsNumber, IsString, Max, Min } from "class-validator";
+import { SkillGroupBaseDTO } from "../skills-group/dto/skill-group-base.dto.js";
 
 export class SkillBaseDTO {
     //Editable Fields
@@ -36,13 +37,11 @@ export class SkillBaseDTO {
         example: {
             id: 1,
             name: "Programming language"
-        }
+        },
+        type: () => SkillsSkillGroup,
+        nullable: true
     })
-    skillsGroup?: {
-        createdAt?: any;
-        id?: number;
-        name: string;
-    } | null;
+    skillsGroup?: SkillsSkillGroup | null;
     @ApiProperty()
     jobSkills: {
         jobId: number;
@@ -60,3 +59,5 @@ export class SkillBaseDTO {
     }[]
 
 }
+
+class SkillsSkillGroup extends PickType(SkillGroupBaseDTO, ["id", "name"]) {}

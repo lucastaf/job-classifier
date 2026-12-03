@@ -8,7 +8,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { format } from "date-fns";
 import {
   columnFilteringFeature,
@@ -116,9 +116,11 @@ export function JobsList() {
                 }}
                 className="cursor-pointer"
               >
-                <TableCell className="font-medium">
-                  {row.original.title}
-                </TableCell>
+                <Link to={`/jobs/${row.original.id}`}>
+                  <TableCell className="font-medium">
+                    {row.original.title}
+                  </TableCell>
+                </Link>
                 <TableCell>{row.original.companyName}</TableCell>
                 <TableCell>{row.original.kanbanStatus.columnName}</TableCell>
                 <TableCell className="text-right">

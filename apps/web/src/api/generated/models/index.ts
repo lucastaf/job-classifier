@@ -47,4 +47,5 @@ export * from './skillItemByIDOutputDTO';
 export * from './skillItemByIDOutputDTOSkillsGroup';
 export * from './skillListItemDTO';
 export * from './skillListItemDTOSkillsGroup';
+export * from './skillsSkillGroup';
 export * from './skillUpdateInputDTO';
