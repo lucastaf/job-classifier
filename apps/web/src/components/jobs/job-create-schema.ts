@@ -8,6 +8,6 @@ export const jobSchema = z.object({
     companyName: z.string().nullable(),
     email: z.string().nullable(),
     phone: z.string().nullable(),
-    kanbanStatusId: z.number().nullable(),
+    kanbanStatusId: z.number().optional(),
     applicationDate: z.string()
 });

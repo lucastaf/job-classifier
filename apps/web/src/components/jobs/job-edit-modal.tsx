@@ -169,7 +169,7 @@ export default function JobEditModal(props: {
                 const firstError = Object.values(errors)[0];
 
                 toast.error(
-                  firstError?.message?.toString() ?? "Formulário inválido",
+                  firstError?.message?.toString() ?? "Invalid Form",
                 );
               },
             )}

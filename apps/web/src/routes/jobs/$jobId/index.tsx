@@ -60,7 +60,7 @@ function RouteComponent() {
           open={openModal}
           setOpen={setOpenModal}
           initialData={JobData}
-          onSubmit={saveContent}
+          onSubmit={(data) => saveContent(data)}
         />
       )}
       <JobHeader

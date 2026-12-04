@@ -1,14 +1,20 @@
+import {
+  skillsControllerUpdateSkill,
+  useSkillsControllerGetSkillById,
+} from "@/api/generated";
+import type {
+  SkillUpdateInputDTO
+} from "@/api/generated/models";
 import { Rating } from "@/components/reui/rating";
 import RichTextEditor from "@/components/rich-text-editor";
+import SkillEditModal from "@/components/skills/skill-edit-modal";
 import { Card, CardContent, CardTitle } from "@/components/ui/card";
+import { getChangedJson } from "@/lib/get-changed-json";
+import { Button } from "@/ui/button";
 import { createFileRoute, useParams } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import SkillsSideMenu from "./_components/skills-side-menu";
-import { Button } from "@/ui/button";
-import { skillsControllerUpdateSkill, useSkillsControllerGetSkillById } from "@/api/generated";
-import type { SkillItemByIDOutputDTO, SkillUpdateInputDTO } from "@/api/generated/models";
-import { getChangedJson } from "@/lib/get-changed-json";
 import toast from "react-hot-toast";
+import SkillsSideMenu from "./_components/skills-side-menu";
 
 export const Route = createFileRoute("/skills/$skillId/")({
   component: RouteComponent,
@@ -23,6 +29,7 @@ function RouteComponent() {
   const skillRequest = useSkillsControllerGetSkillById(skillId);
   const skillData = useMemo(() => skillRequest.data?.data, [skillRequest]);
 
+  const [openEditModal, setOpenEditModal] = useState(false);
   const [editorContent, setEditorContent] = useState(
     skillRequest.data?.data.annotations ?? "",
   );
@@ -35,12 +42,12 @@ function RouteComponent() {
     (data: SkillUpdateInputDTO) => {
       const editsJson = getChangedJson<SkillUpdateInputDTO>(skillData!, data);
 
-      if(editsJson){
+      if (editsJson) {
         toast.promise(skillsControllerUpdateSkill(skillId, editsJson), {
           loading: "Saving updates",
           error: "Skill can't be updated",
-          success: "Skill Updated successfully"
-        })
+          success: "Skill Updated successfully",
+        });
       }
     },
     [skillData],
@@ -48,6 +55,14 @@ function RouteComponent() {
 
   return (
     <div>
+      {skillData && (
+        <SkillEditModal
+          open={openEditModal}
+          setOpen={setOpenEditModal}
+          onSubmit={(data) => saveContent(data)}
+          initialData={skillData}
+        />
+      )}
       <Card>
         <CardContent>
           <CardTitle>
@@ -80,7 +95,11 @@ function RouteComponent() {
           />
         </div>
         <div className="flex-1">
-          <SkillsSideMenu />
+          <SkillsSideMenu
+            onEditClick={() => {
+              setOpenEditModal(true);
+            }}
+          />
         </div>
       </div>
     </div>
