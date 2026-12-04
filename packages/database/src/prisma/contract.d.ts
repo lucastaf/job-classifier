@@ -24,7 +24,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'35133accd10a6669271139c0f7b0855947136b2bb4f0fc9460e45927eea2e6d0'>;
+  StorageHashBase<'410f8616f013d8c9e033a5021751cdd41c0ff3e2eddfbad8cde7b951034cc396'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
@@ -395,7 +395,7 @@ type ContractBase = Omit<
           readonly table: {
             readonly job_skills: {
               columns: {
-                readonly jobId: {
+                readonly job_id: {
                   readonly dataType: 'pg/int4';
                   readonly codecId: 'pg/int4@1';
                   readonly nullable: false;
@@ -407,26 +407,26 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
-                readonly skillId: {
+                readonly skill_id: {
                   readonly dataType: 'pg/int4';
                   readonly codecId: 'pg/int4@1';
                   readonly nullable: false;
                   readonly many: false;
                 };
               };
-              primaryKey: { readonly columns: readonly ['jobId', 'skillId'] };
+              primaryKey: { readonly columns: readonly ['job_id', 'skill_id'] };
               uniques: readonly [];
               indexes: readonly [
                 {
-                  readonly name: 'job_skills_jobId_idx_623c8f77';
-                  readonly prefix: 'job_skills_jobId_idx';
-                  readonly columns: readonly ['jobId'];
+                  readonly name: 'job_skills_job_id_idx_58a5bbdd';
+                  readonly prefix: 'job_skills_job_id_idx';
+                  readonly columns: readonly ['job_id'];
                   readonly unique: false;
                 },
                 {
-                  readonly name: 'job_skills_skillId_idx_6e19993d';
-                  readonly prefix: 'job_skills_skillId_idx';
-                  readonly columns: readonly ['skillId'];
+                  readonly name: 'job_skills_skill_id_idx_676c8389';
+                  readonly prefix: 'job_skills_skill_id_idx';
+                  readonly columns: readonly ['skill_id'];
                   readonly unique: false;
                 },
               ];
@@ -435,7 +435,7 @@ type ContractBase = Omit<
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
                     readonly tableName: 'job_skills';
-                    readonly columns: readonly ['jobId'];
+                    readonly columns: readonly ['job_id'];
                   };
                   readonly target: {
                     readonly namespaceId: 'public' & NamespaceId;
@@ -447,7 +447,7 @@ type ContractBase = Omit<
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
                     readonly tableName: 'job_skills';
-                    readonly columns: readonly ['skillId'];
+                    readonly columns: readonly ['skill_id'];
                   };
                   readonly target: {
                     readonly namespaceId: 'public' & NamespaceId;
@@ -1094,9 +1094,9 @@ type ContractBase = Omit<
               readonly table: 'job_skills';
               readonly namespaceId: 'public';
               readonly fields: {
-                readonly jobId: { readonly column: 'jobId' };
+                readonly jobId: { readonly column: 'job_id' };
                 readonly relevance: { readonly column: 'relevance' };
-                readonly skillId: { readonly column: 'skillId' };
+                readonly skillId: { readonly column: 'skill_id' };
               };
             };
           };

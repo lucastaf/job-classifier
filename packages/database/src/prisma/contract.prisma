@@ -1,104 +1,104 @@
 // use prisma-8
 model KanbanStatus {
-    id         Int      @id @default(autoincrement())
-    columnName String   @map("column_name")
-    position   Int
-    createdAt  DateTime @default(now()) @map("created_at")
-    jobs       Jobs[]
+  id         Int      @id @default(autoincrement())
+  columnName String   @map("column_name")
+  position   Int
+  createdAt  DateTime @default(now()) @map("created_at")
+  jobs       Jobs[]
 
-    @@map("kanban_status")
+  @@map("kanban_status")
 }
 
 type JobMetadata {
-    suggestedSkills    String[]
+  suggestedSkills String[]
 }
 
 type SalaryRange {
-    min Float
-    max Float
+  min Float
+  max Float
 }
 
 model Jobs {
-    id              Int         @id @default(autoincrement())
-    kanbanStatusId  Int         @map("kanban_status_id")
-    jobLink         String      @map("job_link")
-    title           String
-    description     String
-    companyName     String?      @map("company_name")
-    annotations     String       @map("annotations")
-    phone           String?
-    email           String?
-    rating          Int
-    metadata        JobMetadata?
-    applicationDate DateTime    @map("application_date")
-    createdAt       DateTime    @default(now()) @map("created_at")
+  id              Int           @id @default(autoincrement())
+  kanbanStatusId  Int           @map("kanban_status_id")
+  jobLink         String        @map("job_link")
+  title           String
+  description     String
+  companyName     String?       @map("company_name")
+  annotations     String        @map("annotations")
+  phone           String?
+  email           String?
+  rating          Int
+  metadata        JobMetadata?
+  applicationDate DateTime      @map("application_date")
+  createdAt       DateTime      @default(now()) @map("created_at")
 
-    kanbanStatus  KanbanStatus  @relation(fields: [kanbanStatusId], references: [id])
-    jobsHistories JobsHistory[]
-    jobSkills     JobSkills[]
+  kanbanStatus    KanbanStatus  @relation(fields: [kanbanStatusId], references: [id])
+  jobsHistories   JobsHistory[]
+  jobSkills       JobSkills[]
 
-    @@map("jobs")
+  @@map("jobs")
 }
 
 model JobsHistory {
-    id        Int      @id @default(autoincrement())
-    jobId     Int      @map("job_id")
-    field     String
-    oldValue  String   @map("old_value")
-    newValue  String   @map("new_value")
-    createdAt DateTime @default(now()) @map("created_at")
+  id        Int      @id @default(autoincrement())
+  jobId     Int      @map("job_id")
+  field     String
+  oldValue  String   @map("old_value")
+  newValue  String   @map("new_value")
+  createdAt DateTime @default(now()) @map("created_at")
 
-    jobs Jobs @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  jobs      Jobs     @relation(fields: [jobId], references: [id], onDelete: Cascade)
 
-    @@map("jobs_history")
+  @@map("jobs_history")
 }
 
 model JobSkills {
-    jobId     Int
-    skillId   Int
-    relevance Int
+  jobId     Int    @map("job_id")
+  skillId   Int    @map("skill_id")
+  relevance Int
 
-    job   Jobs   @relation(fields: [jobId], references: [id], onDelete: Cascade)
-    skill Skills @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  job       Jobs   @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  skill     Skills @relation(fields: [skillId], references: [id], onDelete: Cascade)
 
-    @@id([jobId, skillId])
-    @@map("job_skills")
+  @@id([jobId, skillId])
+  @@map("job_skills")
 }
 
 model Skills {
-    id          Int         @id @default(autoincrement())
-    groupId     Int         @map("group_id")
-    name        String
-    rating      Int
-    annotations String
-    createdAt   DateTime    @default(now()) @map("created_at")
-    skillsGroup SkillsGroup @relation(fields: [groupId], references: [id])
+  id              Int             @id @default(autoincrement())
+  groupId         Int             @map("group_id")
+  name            String
+  rating          Int
+  annotations     String
+  createdAt       DateTime        @default(now()) @map("created_at")
+  skillsGroup     SkillsGroup     @relation(fields: [groupId], references: [id])
 
-    skillsHistories SkillsHistory[]
-    jobSkills       JobSkills[]
+  skillsHistories SkillsHistory[]
+  jobSkills       JobSkills[]
 
-    @@map("skills")
+  @@map("skills")
 }
 
 model SkillsGroup {
-    id        Int      @id @default(autoincrement())
-    name      String
-    createdAt DateTime @default(now()) @map("created_at")
+  id        Int      @id @default(autoincrement())
+  name      String
+  createdAt DateTime @default(now()) @map("created_at")
 
-    skills Skills[]
+  skills    Skills[]
 
-    @@map("skills_group")
+  @@map("skills_group")
 }
 
 model SkillsHistory {
-    id        Int      @id @default(autoincrement())
-    skillId   Int      @map("skill_id")
-    field     String
-    oldValue  String   @map("old_value")
-    newValue  String   @map("new_value")
-    createdAt DateTime @default(now()) @map("created_at")
+  id        Int      @id @default(autoincrement())
+  skillId   Int      @map("skill_id")
+  field     String
+  oldValue  String   @map("old_value")
+  newValue  String   @map("new_value")
+  createdAt DateTime @default(now()) @map("created_at")
 
-    skills Skills @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  skills    Skills   @relation(fields: [skillId], references: [id], onDelete: Cascade)
 
-    @@map("skills_history")
+  @@map("skills_history")
 }

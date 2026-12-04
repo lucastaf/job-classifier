@@ -98,13 +98,13 @@
             "storage": {
               "fields": {
                 "jobId": {
-                  "column": "jobId"
+                  "column": "job_id"
                 },
                 "relevance": {
                   "column": "relevance"
                 },
                 "skillId": {
-                  "column": "skillId"
+                  "column": "skill_id"
                 }
               },
               "namespaceId": "public",
@@ -762,7 +762,7 @@
           "table": {
             "job_skills": {
               "columns": {
-                "jobId": {
+                "job_id": {
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
                   "nullable": false
@@ -772,7 +772,7 @@
                   "dataType": "pg/int4",
                   "nullable": false
                 },
-                "skillId": {
+                "skill_id": {
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
                   "nullable": false
@@ -781,12 +781,12 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "job_skills_jobId_idx_623c8f77"
+                    "name": "job_skills_job_id_idx_58a5bbdd"
                   },
                   "onDelete": "cascade",
                   "source": {
                     "columns": [
-                      "jobId"
+                      "job_id"
                     ],
                     "namespaceId": "public",
                     "tableName": "job_skills"
@@ -801,12 +801,12 @@
                 },
                 {
                   "index": {
-                    "name": "job_skills_skillId_idx_6e19993d"
+                    "name": "job_skills_skill_id_idx_676c8389"
                   },
                   "onDelete": "cascade",
                   "source": {
                     "columns": [
-                      "skillId"
+                      "skill_id"
                     ],
                     "namespaceId": "public",
                     "tableName": "job_skills"
@@ -823,25 +823,25 @@
               "indexes": [
                 {
                   "columns": [
-                    "jobId"
+                    "job_id"
                   ],
-                  "name": "job_skills_jobId_idx_623c8f77",
-                  "prefix": "job_skills_jobId_idx",
+                  "name": "job_skills_job_id_idx_58a5bbdd",
+                  "prefix": "job_skills_job_id_idx",
                   "unique": false
                 },
                 {
                   "columns": [
-                    "skillId"
+                    "skill_id"
                   ],
-                  "name": "job_skills_skillId_idx_6e19993d",
-                  "prefix": "job_skills_skillId_idx",
+                  "name": "job_skills_skill_id_idx_676c8389",
+                  "prefix": "job_skills_skill_id_idx",
                   "unique": false
                 }
               ],
               "primaryKey": {
                 "columns": [
-                  "jobId",
-                  "skillId"
+                  "job_id",
+                  "skill_id"
                 ]
               },
               "uniques": []
@@ -1280,7 +1280,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "35133accd10a6669271139c0f7b0855947136b2bb4f0fc9460e45927eea2e6d0"
+    "storageHash": "410f8616f013d8c9e033a5021751cdd41c0ff3e2eddfbad8cde7b951034cc396"
   },
   "capabilities": {
     "postgres": {
