@@ -1,11 +1,16 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import SkillsOverview from "./skills-overview";
+import SkillsOverview, { type SkillOverviewProps } from "./skills-overview";
 import SkillsHistory from "./skills-history";
 import { Button } from "@/components/ui/button";
 import { Pencil } from "lucide-react";
+import type { historyItem } from "@/components/history-component";
 
-export default function SkillsSideMenu(props: { onEditClick: () => void }) {
-  const { onEditClick } = props;
+export default function SkillsSideMenu(props: {
+  onEditClick: () => void;
+  overviewData: SkillOverviewProps | undefined;
+  historyData: historyItem[] | undefined;
+}) {
+  const { onEditClick, overviewData, historyData } = props;
 
   return (
     <Tabs className="h-full">
@@ -20,12 +25,16 @@ export default function SkillsSideMenu(props: { onEditClick: () => void }) {
           </Button>
         </div>
       </div>
-      <TabsContent value="overview">
-        <SkillsOverview />
-      </TabsContent>
-      <TabsContent value="history">
-        <SkillsHistory />
-      </TabsContent>
+      {overviewData && (
+        <TabsContent value="overview">
+          <SkillsOverview data={overviewData} />
+        </TabsContent>
+      )}
+      {historyData && (
+        <TabsContent value="history">
+          <SkillsHistory data={historyData} />
+        </TabsContent>
+      )}
     </Tabs>
   );
 }

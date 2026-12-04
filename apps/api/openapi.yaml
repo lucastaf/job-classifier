@@ -421,6 +421,55 @@ components:
         - rating
         - id
         - skillsGroup
+    JobSkillsJobDTO:
+      type: object
+      properties:
+        id:
+          type: number
+        title:
+          type: string
+      required:
+        - id
+        - title
+    SkillJobs:
+      type: object
+      properties:
+        jobId:
+          type: number
+        relevance:
+          type: number
+        skillId:
+          type: number
+        job:
+          nullable: true
+          type: object
+          allOf:
+            - $ref: "#/components/schemas/JobSkillsJobDTO"
+      required:
+        - jobId
+        - relevance
+        - skillId
+        - job
+    SkillsHistory:
+      type: object
+      properties:
+        field:
+          type: string
+        newValue:
+          type: string
+        oldValue:
+          type: string
+        id:
+          type: number
+        createdAt:
+          format: date-time
+          type: string
+      required:
+        - field
+        - newValue
+        - oldValue
+        - id
+        - createdAt
     SkillItemByIDOutputDTO:
       type: object
       properties:
@@ -448,11 +497,11 @@ components:
         jobSkills:
           type: array
           items:
-            type: string
+            $ref: "#/components/schemas/SkillJobs"
         skillsHistories:
           type: array
           items:
-            type: string
+            $ref: "#/components/schemas/SkillsHistory"
       required:
         - annotations
         - createdAt
@@ -671,6 +720,39 @@ components:
             type: string
       required:
         - suggestedSkills
+    JobSkillsSkillGroupDTO:
+      type: object
+      properties:
+        id:
+          type: number
+        name:
+          type: string
+      required:
+        - id
+        - name
+    JobSkillsSkillDTO:
+      type: object
+      properties:
+        id:
+          type: number
+        createdAt:
+          format: date-time
+          type: string
+        name:
+          type: string
+        rating:
+          type: number
+        skillsGroup:
+          nullable: true
+          type: object
+          allOf:
+            - $ref: "#/components/schemas/JobSkillsSkillGroupDTO"
+      required:
+        - id
+        - createdAt
+        - name
+        - rating
+        - skillsGroup
     JobSkillsDTO:
       type: object
       properties:
@@ -681,7 +763,7 @@ components:
         skillId:
           type: number
         skill:
-          $ref: "#/components/schemas/SkillListItemDTO"
+          $ref: "#/components/schemas/JobSkillsSkillDTO"
       required:
         - jobId
         - relevance

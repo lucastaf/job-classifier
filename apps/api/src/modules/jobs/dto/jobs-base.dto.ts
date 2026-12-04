@@ -1,7 +1,8 @@
 import { ApiProperty } from "@nestjs/swagger";
 import { Type } from "class-transformer";
 import { IsDate, IsInt, IsNumber, IsString, Max, Min } from "class-validator";
-import { JobHistoryDTO, JobKanbanDTO, JobMetadataDTO, JobSkillsDTO } from "./jobs-sub-types.dto.js";
+import { JobHistoryDTO, JobKanbanDTO, JobMetadataDTO } from "./jobs-sub-types.dto.js";
+import { JobSkillsDTO } from "@/common/dto/jobs-skills-base.dto.js";
 
 export class JobsBaseDTO {
     @ApiProperty({ example: "Full stack developer" })

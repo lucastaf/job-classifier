@@ -2,9 +2,7 @@ import {
   skillsControllerUpdateSkill,
   useSkillsControllerGetSkillById,
 } from "@/api/generated";
-import type {
-  SkillUpdateInputDTO
-} from "@/api/generated/models";
+import type { SkillUpdateInputDTO } from "@/api/generated/models";
 import { Rating } from "@/components/reui/rating";
 import RichTextEditor from "@/components/rich-text-editor";
 import SkillEditModal from "@/components/skills/skill-edit-modal";
@@ -99,6 +97,8 @@ function RouteComponent() {
             onEditClick={() => {
               setOpenEditModal(true);
             }}
+            overviewData={skillData}
+            historyData={skillData?.skillsHistories}
           />
         </div>
       </div>

@@ -22,7 +22,7 @@ export class SkillsService {
             .include("skillsGroup")
             .include("jobSkills", (jobSkill) => (
                 jobSkill.include("job", (job) => (
-                    job.select("title")
+                    job.select("id", "title")
                 ))
             ))
             .include("skillsHistories")

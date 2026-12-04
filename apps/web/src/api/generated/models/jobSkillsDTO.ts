@@ -5,11 +5,11 @@
  * Documentação da API
  * OpenAPI spec version: 1.0
  */
-import type { SkillListItemDTO } from './skillListItemDTO';
+import type { JobSkillsSkillDTO } from './jobSkillsSkillDTO';
 
 export interface JobSkillsDTO {
   jobId: number;
   relevance: number;
   skillId: number;
-  skill: SkillListItemDTO;
+  skill: JobSkillsSkillDTO;
 }

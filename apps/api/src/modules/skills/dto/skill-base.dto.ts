@@ -1,6 +1,7 @@
 import { ApiProperty, PickType } from "@nestjs/swagger";
 import { IsDateString, IsInt, IsNotEmpty, IsNumber, IsString, Max, Min } from "class-validator";
 import { SkillGroupBaseDTO } from "../skills-group/dto/skill-group-base.dto.js";
+import { JobSkillsBaseDTO } from "@/common/dto/jobs-skills-base.dto.js";
 
 export class SkillBaseDTO {
     //Editable Fields
@@ -26,7 +27,7 @@ export class SkillBaseDTO {
     @IsInt({ message: "Rating must be an int between 0 and 5" })
     @Min(0)
     @Max(5)
-    @ApiProperty({example: 5})
+    @ApiProperty({ example: 5 })
     @ApiProperty()
     rating: number;
 
@@ -42,22 +43,32 @@ export class SkillBaseDTO {
         nullable: true
     })
     skillsGroup?: SkillsSkillGroup | null;
-    @ApiProperty()
-    jobSkills: {
-        jobId: number;
-        relevance: number;
-        skillId: number;
-        job: {
-            title: string;
-        } | null;
-    }[];
-    @ApiProperty()
-    skillsHistories: {
-        field: string,
-        newValue: string,
-        oldValue: string
-    }[]
+    @ApiProperty({
+        isArray: true,
+        type: () => SkillJobs
+    })
+    jobSkills : SkillJobs[];
+
+    @ApiProperty({
+        isArray: true,
+        type: () => SkillsHistory
+    })
+    skillsHistories: SkillsHistory[]
 
 }
 
-class SkillsSkillGroup extends PickType(SkillGroupBaseDTO, ["id", "name"]) {}
+class SkillsSkillGroup extends PickType(SkillGroupBaseDTO, ["id", "name"]) { }
+class SkillsHistory {
+    @ApiProperty()
+    field: string;
+    @ApiProperty()
+    newValue: string;
+    @ApiProperty()
+    oldValue: string
+    @ApiProperty()
+    id: number;
+    @ApiProperty()
+    createdAt: Date;
+}
+
+class SkillJobs extends PickType(JobSkillsBaseDTO, ["jobId", "relevance", "skillId", "job"]) { }

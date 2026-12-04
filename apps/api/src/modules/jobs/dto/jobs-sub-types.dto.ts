@@ -1,5 +1,5 @@
+import { JobSkillsBaseDTO } from "@/common/dto/jobs-skills-base.dto.js";
 import { KanbanBaseDTO } from "@/modules/kanban/dto/kanban-base.dto.js";
-import { SkillListItemDTO } from "@/modules/skills/dto/skill-item.dto.js";
 import { ApiProperty, PickType } from "@nestjs/swagger";
 
 export class JobKanbanDTO extends PickType(KanbanBaseDTO, ["id", "columnName"]) { }
@@ -25,17 +25,4 @@ export class JobHistoryDTO {
     newValue: string;
     @ApiProperty()
     oldValue: string;
-}
-export class JobSkillsDTO {
-    @ApiProperty()
-    jobId: number;
-
-    @ApiProperty()
-    relevance: number;
-
-    @ApiProperty()
-    skillId: number;
-
-    @ApiProperty({ type: () => SkillListItemDTO })
-    skill: SkillListItemDTO;
 }

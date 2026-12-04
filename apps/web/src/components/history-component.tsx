@@ -7,7 +7,6 @@ export type historyItem = {
   id: number;
   createdAt: string;
   field: string;
-  jobId: number;
   newValue: string;
   oldValue: string;
 }
