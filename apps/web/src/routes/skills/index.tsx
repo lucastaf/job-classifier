@@ -16,18 +16,12 @@ function RouteComponent() {
         <TabsTrigger value="categories">Categories</TabsTrigger>
       </TabsList>
       <TabsContent value="skills">
-        <Card>
-          <CardContent>
-            <SkillsList/>
-          </CardContent>
-        </Card>
+        <SkillsList />
       </TabsContent>
       <TabsContent value="categories">
-        <Card>
-          <CardContent>
+
             <SkillsCategories />
-          </CardContent>
-        </Card>
+
       </TabsContent>
     </Tabs>
   );

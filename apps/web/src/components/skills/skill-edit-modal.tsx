@@ -1,7 +1,5 @@
 import { useSkillsGroupControllerListGroups } from "@/api/generated";
-import type {
-  SkillItemByIDOutputDTO
-} from "@/api/generated/models";
+import type { SkillItemByIDOutputDTO } from "@/api/generated/models";
 import { Rating } from "@/components/reui/rating";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -24,26 +22,27 @@ import { skillEditSchema } from "./skill-edit-schema";
 export default function SkillEditModal(props: {
   open: boolean;
   setOpen: (state: boolean) => void;
-  initialData: SkillItemByIDOutputDTO;
+  initialData?: SkillItemByIDOutputDTO;
   onSubmit: (data: z.infer<typeof skillEditSchema>) => void;
 }) {
   const { initialData: data, open, setOpen, onSubmit } = props;
 
-  const { register, setValue, watch, reset, handleSubmit } = useForm<
+  const { register, setValue, watch, reset, handleSubmit, getValues } = useForm<
     z.infer<typeof skillEditSchema>
   >({
     resolver: zodResolver(skillEditSchema),
     defaultValues: {
-      groupId: data.skillsGroup?.id,
-      name: data.name,
-      rating: data.rating,
+      groupId: data?.skillsGroup?.id,
+      name: data?.name,
+      rating: data?.rating,
     },
   });
 
-  const avaibleSkillsGroupsRequest = useSkillsGroupControllerListGroups();
-  const avaibleSkillsGroups = useMemo(() => {
-    const data = avaibleSkillsGroupsRequest.data?.data;
+  const availableSkillsGroupsRequest = useSkillsGroupControllerListGroups();
+  const availableSkillsGroups = useMemo(() => {
+    const data = availableSkillsGroupsRequest.data?.data;
     if (!data) return [];
+    if (!getValues("groupId")) setValue("groupId", data[0].id);
 
     return (
       data.map((group) => ({
@@ -51,7 +50,7 @@ export default function SkillEditModal(props: {
         value: String(group.id),
       })) ?? []
     );
-  }, [avaibleSkillsGroupsRequest]);
+  }, [availableSkillsGroupsRequest]);
 
   return (
     <Dialog
@@ -70,7 +69,7 @@ export default function SkillEditModal(props: {
         <div>
           <Label>Skill Group</Label>
           <Select
-            items={avaibleSkillsGroups}
+            items={availableSkillsGroups}
             value={String(watch("groupId"))}
             onValueChange={(value) => {
               setValue("groupId", Number(value));
@@ -80,7 +79,7 @@ export default function SkillEditModal(props: {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              {avaibleSkillsGroups.map((kanbanStatus) => (
+              {availableSkillsGroups.map((kanbanStatus) => (
                 <SelectItem key={kanbanStatus.value} value={kanbanStatus.value}>
                   {kanbanStatus.label}
                 </SelectItem>
