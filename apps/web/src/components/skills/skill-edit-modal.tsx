@@ -1,18 +1,11 @@
-import type {
-  JobItemByIdDTO,
-  SkillItemByIDOutputDTO,
-  SkillUpdateInputDTO,
-} from "@/api/generated/models";
-import type z from "zod";
-import { skillEditSchema } from "./skill-edit-schema";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
 import { useSkillsGroupControllerListGroups } from "@/api/generated";
-import { useMemo } from "react";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
-import { Label } from "@/components/ui/label";
-import { Input } from "@/components/ui/input";
+import type {
+  SkillItemByIDOutputDTO
+} from "@/api/generated/models";
 import { Rating } from "@/components/reui/rating";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -21,7 +14,12 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Button } from "@/ui/button";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useMemo } from "react";
+import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
+import type z from "zod";
+import { skillEditSchema } from "./skill-edit-schema";
 
 export default function SkillEditModal(props: {
   open: boolean;
