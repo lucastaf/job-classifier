@@ -1,0 +1,11 @@
+{
+  "name": "@job-classifier/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./messaging": "./src/messaging/index.ts",
+    "./messaging/events": "./src/messaging/events/index.ts"
+  }
+}

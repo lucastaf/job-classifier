@@ -3,13 +3,14 @@ import { Injectable } from "@nestjs/common";
 import { JobCreateInputDTO, JobItemByIdDTO, JobItemOutputDTO, JobsListItemDTO, JobUpdateInputDTO } from "./dto/jobs-item.dto.js";
 import { KanbanService } from "../kanban/kanban.service.js";
 import { Temporal } from "temporal-polyfill";
+import { RabbitMQService } from "@/infra/messaging/rabbitmq.service.js";
 
 @Injectable()
 export class JobsService {
-    public constructor(private db: DatabaseService, private kanbanService: KanbanService) { }
+    public constructor(private db: DatabaseService, private kanbanService: KanbanService, private messaging: RabbitMQService) { }
 
     private async _dispatchAIClassification(id: number) {
-
+        this.messaging.publish("job.created", { id: id })
     }
 
 

@@ -13,6 +13,9 @@
       "@job-classifier/db": [
         "./packages/database"
       ],
+      "@job-classifier/shared" : [
+        "./packages/shared"
+      ]
     }
   },
 }
