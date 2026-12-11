@@ -366,6 +366,20 @@ paths:
                   - $ref: "#/components/schemas/JobItemOutputDTO"
       tags:
         - Jobs
+  /jobs/{job_id}/re-run-ai:
+    post:
+      operationId: JobsController_ReRunAiClassification
+      parameters:
+        - name: job_id
+          required: true
+          in: path
+          schema:
+            type: number
+      responses:
+        "201":
+          description: ""
+      tags:
+        - Jobs
 info:
   title: Job Classifier API
   description: Documentação da API
@@ -711,13 +725,26 @@ components:
         - applicationDate
         - id
         - kanbanStatus
+    JobMetadataSuggestedSkillsDTO:
+      type: object
+      properties:
+        name:
+          type: string
+        relevante:
+          type: number
+        created:
+          type: boolean
+      required:
+        - name
+        - relevante
+        - created
     JobMetadataDTO:
       type: object
       properties:
         suggestedSkills:
           type: array
           items:
-            type: string
+            $ref: "#/components/schemas/JobMetadataSuggestedSkillsDTO"
       required:
         - suggestedSkills
     JobSkillsSkillGroupDTO:

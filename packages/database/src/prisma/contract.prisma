@@ -8,9 +8,14 @@ model KanbanStatus {
 
   @@map("kanban_status")
 }
+type JobMetadataSuggestedSkills {
+  name String
+  relevante Int
+  created Boolean
+}
 
 type JobMetadata {
-  suggestedSkills String[]
+  suggestedSkills JobMetadataSuggestedSkills[]
 }
 
 type SalaryRange {

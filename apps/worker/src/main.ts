@@ -6,7 +6,7 @@ import { startConsumer } from "./infra/consumer.js";
 async function bootstrap() {
   const { connection, channel } = await connectRabbitMQ();
 
-  await startConsumer(channel, "<<queue-name>>");
+  await startConsumer(channel, "api_events");
 
   console.log("Worker iniciado!");
 

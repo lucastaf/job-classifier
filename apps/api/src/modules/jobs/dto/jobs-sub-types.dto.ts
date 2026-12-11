@@ -4,9 +4,17 @@ import { ApiProperty, PickType } from "@nestjs/swagger";
 
 export class JobKanbanDTO extends PickType(KanbanBaseDTO, ["id", "columnName"]) { }
 
+export class JobMetadataSuggestedSkillsDTO {
+    @ApiProperty()
+    name: string
+    @ApiProperty()
+    relevante: number
+    @ApiProperty()
+    created: boolean
+}
 export class JobMetadataDTO {
-    @ApiProperty({ isArray: true, type: () => String })
-    suggestedSkills: readonly string[]
+    @ApiProperty({ isArray: true, type: () => JobMetadataSuggestedSkillsDTO })
+    suggestedSkills: readonly JobMetadataSuggestedSkillsDTO[]
 }
 
 export class JobHistoryDTO {

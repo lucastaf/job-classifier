@@ -562,3 +562,89 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       > => {
       return useMutation(getJobsControllerDeleteJobMutationOptions(options), queryClient);
     }
+    export type jobsControllerReRunAiClassificationResponse201 = {
+  data: void
+  status: 201
+}
+
+export type jobsControllerReRunAiClassificationResponseSuccess = (jobsControllerReRunAiClassificationResponse201) & {
+  headers: Headers;
+};
+;
+
+export type jobsControllerReRunAiClassificationResponse = (jobsControllerReRunAiClassificationResponseSuccess)
+
+export const getJobsControllerReRunAiClassificationUrl = (jobId: number,) => {
+
+
+
+
+  return `http://localhost:3000/jobs/${jobId}/re-run-ai`
+}
+
+export const jobsControllerReRunAiClassification = async (jobId: number, options?: RequestInit): Promise<jobsControllerReRunAiClassificationResponse> => {
+
+  const res = await fetch(getJobsControllerReRunAiClassificationUrl(jobId),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: jobsControllerReRunAiClassificationResponse['data'] = body ? JSON.parse(body) : undefined
+  return { data, status: res.status, headers: res.headers } as jobsControllerReRunAiClassificationResponse
+}
+
+
+
+
+
+export const getJobsControllerReRunAiClassificationMutationKey = () => ['jobsControllerReRunAiClassification'] as const;
+
+export const getJobsControllerReRunAiClassificationMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof jobsControllerReRunAiClassification>>, TError,JobsControllerReRunAiClassificationMutationVariables, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof jobsControllerReRunAiClassification>>, TError,JobsControllerReRunAiClassificationMutationVariables, TContext> => {
+
+const mutationKey = getJobsControllerReRunAiClassificationMutationKey();
+const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, fetch: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof jobsControllerReRunAiClassification>>, JobsControllerReRunAiClassificationMutationVariables> = (props) => {
+          const {jobId} = props ?? {};
+
+          return  jobsControllerReRunAiClassification(jobId,fetchOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type JobsControllerReRunAiClassificationMutationResult = NonNullable<Awaited<ReturnType<typeof jobsControllerReRunAiClassification>>>
+
+    export type JobsControllerReRunAiClassificationMutationError = unknown
+    export type JobsControllerReRunAiClassificationMutationVariables = {jobId: number}
+
+    export const useJobsControllerReRunAiClassification = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof jobsControllerReRunAiClassification>>, TError,JobsControllerReRunAiClassificationMutationVariables, TContext>, fetch?: RequestInit}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof jobsControllerReRunAiClassification>>,
+        TError,
+        JobsControllerReRunAiClassificationMutationVariables,
+        TContext
+      > => {
+      return useMutation(getJobsControllerReRunAiClassificationMutationOptions(options), queryClient);
+    }

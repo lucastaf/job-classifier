@@ -32,6 +32,11 @@ export class JobsController {
         return this.service.CreateJob(body);
     }
 
+    @Post("/:job_id/re-run-ai")
+    public ReRunAiClassification(@Param("job_id") id: number) {
+        return this.service.ReRunAIClassification(id);
+    }
+
     @Patch("/:job_id")
     @ApiOkResponse({
         type: JobItemOutputDTO,

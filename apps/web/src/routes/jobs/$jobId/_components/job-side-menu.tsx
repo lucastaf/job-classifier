@@ -4,9 +4,10 @@ import { Button } from "@/ui/button";
 import { Pencil } from "lucide-react";
 import JobDescription from "./job-description";
 import JobHistory from "./job-history";
-import JobSkills from "./job-skills";
+import JobSkills, { type JobSkillsAdditionalSkillsProps, type JobSkillsSkillsProps } from "./job-skills";
 
 export default function JobSideMenu(props: {
+  jobId: number;
   descriptionData: {
     email?: string;
     phone?: string;
@@ -14,13 +15,14 @@ export default function JobSideMenu(props: {
     applicationDate: string;
   };
   skillsData: {
-    skills: Array<{ name: string; relevance: number; id: number }>;
-    additionalSkills: string[];
+    skills: JobSkillsSkillsProps;
+    additionalSkills: JobSkillsAdditionalSkillsProps;
   };
   historyData: historyItem[];
   onEditClick: () => void;
 }) {
-  const { descriptionData, historyData, skillsData, onEditClick } = props;
+  const { descriptionData, historyData, skillsData, onEditClick, jobId } =
+    props;
 
   return (
     <Tabs className="h-full">
@@ -46,6 +48,7 @@ export default function JobSideMenu(props: {
       </TabsContent>
       <TabsContent value="skills">
         <JobSkills
+          jobId={jobId}
           skills={skillsData.skills}
           additionalSkills={skillsData.additionalSkills}
         />

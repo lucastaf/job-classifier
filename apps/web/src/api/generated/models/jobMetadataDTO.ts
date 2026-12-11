@@ -5,7 +5,8 @@
  * Documentação da API
  * OpenAPI spec version: 1.0
  */
+import type { JobMetadataSuggestedSkillsDTO } from './jobMetadataSuggestedSkillsDTO';
 
 export interface JobMetadataDTO {
-  suggestedSkills: string[];
+  suggestedSkills: JobMetadataSuggestedSkillsDTO[];
 }

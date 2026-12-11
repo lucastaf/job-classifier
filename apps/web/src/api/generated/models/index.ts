@@ -25,6 +25,7 @@ export * from './jobItemOutputDTOMetadata';
 export * from './jobItemOutputDTOPhone';
 export * from './jobKanbanDTO';
 export * from './jobMetadataDTO';
+export * from './jobMetadataSuggestedSkillsDTO';
 export * from './jobSkillsDTO';
 export * from './jobSkillsJobDTO';
 export * from './jobSkillsSkillDTO';

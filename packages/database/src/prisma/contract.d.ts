@@ -253,6 +253,10 @@ type ValueObjectInputTypes = ValueObjectTypesFromDomain<
 >;
 export type JobMetadataOutput = ValueObjectOutputTypes['public']['JobMetadata'];
 export type JobMetadataInput = ValueObjectInputTypes['public']['JobMetadata'];
+export type JobMetadataSuggestedSkillsOutput =
+  ValueObjectOutputTypes['public']['JobMetadataSuggestedSkills'];
+export type JobMetadataSuggestedSkillsInput =
+  ValueObjectInputTypes['public']['JobMetadataSuggestedSkills'];
 export type SalaryRangeOutput = ValueObjectOutputTypes['public']['SalaryRange'];
 export type SalaryRangeInput = ValueObjectInputTypes['public']['SalaryRange'];
 type FieldTypeOverrides = {};
@@ -1326,8 +1330,27 @@ type ContractBase = Omit<
             readonly fields: {
               readonly suggestedSkills: {
                 readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+                readonly type: {
+                  readonly kind: 'valueObject';
+                  readonly name: 'JobMetadataSuggestedSkills';
+                };
                 readonly many: { readonly elementNullable: false };
+              };
+            };
+          };
+          readonly JobMetadataSuggestedSkills: {
+            readonly fields: {
+              readonly created: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
+              readonly name: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly relevante: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
             };
           };
@@ -1381,8 +1404,27 @@ type ContractBase = Omit<
       readonly fields: {
         readonly suggestedSkills: {
           readonly nullable: false;
-          readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+          readonly type: {
+            readonly kind: 'valueObject';
+            readonly name: 'JobMetadataSuggestedSkills';
+          };
           readonly many: { readonly elementNullable: false };
+        };
+      };
+    };
+    readonly JobMetadataSuggestedSkills: {
+      readonly fields: {
+        readonly created: {
+          readonly nullable: false;
+          readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+        };
+        readonly name: {
+          readonly nullable: false;
+          readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+        };
+        readonly relevante: {
+          readonly nullable: false;
+          readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
         };
       };
     };

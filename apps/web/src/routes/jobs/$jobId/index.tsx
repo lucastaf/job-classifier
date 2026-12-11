@@ -99,6 +99,7 @@ function RouteComponent() {
                 phone: JobData?.phone ?? undefined,
                 applicationDate: JobData?.applicationDate,
               }}
+              jobId={JobId}
               historyData={JobData?.jobsHistories ?? []}
               skillsData={{
                 skills:
