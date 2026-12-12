@@ -66,7 +66,7 @@ export const getSkillsGroupControllerListGroupsUrl = () => {
 
 
 
-  return `http://localhost:3000/skills-group`
+  return `${import.meta.env.VITE_API_URL}/skills-group`
 }
 
 export const skillsGroupControllerListGroups = async ( options?: RequestInit): Promise<skillsGroupControllerListGroupsResponse> => {
@@ -93,7 +93,7 @@ export const skillsGroupControllerListGroups = async ( options?: RequestInit): P
 
 export const getSkillsGroupControllerListGroupsQueryKey = () => {
     return [
-    `http://localhost:3000/skills-group`
+    `${import.meta.env.VITE_API_URL}/skills-group`
     ] as const;
     }
 
@@ -178,7 +178,7 @@ export const getSkillsGroupControllerCreateGroupUrl = () => {
 
 
 
-  return `http://localhost:3000/skills-group`
+  return `${import.meta.env.VITE_API_URL}/skills-group`
 }
 
 export const skillsGroupControllerCreateGroup = async (skillGroupCreateDto: SkillGroupCreateDto, options?: RequestInit): Promise<skillsGroupControllerCreateGroupResponse> => {
@@ -278,7 +278,7 @@ export const getSkillsGroupControllerUpdateGroupUrl = (groupId: number,) => {
 
 
 
-  return `http://localhost:3000/skills-group/${groupId}`
+  return `${import.meta.env.VITE_API_URL}/skills-group/${groupId}`
 }
 
 export const skillsGroupControllerUpdateGroup = async (groupId: number,
@@ -379,7 +379,7 @@ export const getSkillsGroupControllerDeleteGroupUrl = (groupId: number,) => {
 
 
 
-  return `http://localhost:3000/skills-group/${groupId}`
+  return `${import.meta.env.VITE_API_URL}/skills-group/${groupId}`
 }
 
 export const skillsGroupControllerDeleteGroup = async (groupId: number, options?: RequestInit): Promise<skillsGroupControllerDeleteGroupResponse> => {

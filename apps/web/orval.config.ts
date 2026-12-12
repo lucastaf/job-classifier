@@ -17,7 +17,9 @@ export default defineConfig({
 
       httpClient: 'fetch',
 
-      baseUrl: 'http://localhost:3000',
+      baseUrl: {
+        runtime: 'import.meta.env.VITE_API_URL',
+      },
     },
   },
 });

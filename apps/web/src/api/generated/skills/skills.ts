@@ -68,7 +68,7 @@ export const getSkillsControllerListSkillsUrl = () => {
 
 
 
-  return `http://localhost:3000/skills`
+  return `${import.meta.env.VITE_API_URL}/skills`
 }
 
 export const skillsControllerListSkills = async ( options?: RequestInit): Promise<skillsControllerListSkillsResponse> => {
@@ -95,7 +95,7 @@ export const skillsControllerListSkills = async ( options?: RequestInit): Promis
 
 export const getSkillsControllerListSkillsQueryKey = () => {
     return [
-    `http://localhost:3000/skills`
+    `${import.meta.env.VITE_API_URL}/skills`
     ] as const;
     }
 
@@ -180,7 +180,7 @@ export const getSkillsControllerCreateSkillUrl = () => {
 
 
 
-  return `http://localhost:3000/skills`
+  return `${import.meta.env.VITE_API_URL}/skills`
 }
 
 export const skillsControllerCreateSkill = async (skillCreateInputDTO: SkillCreateInputDTO, options?: RequestInit): Promise<skillsControllerCreateSkillResponse> => {
@@ -280,7 +280,7 @@ export const getSkillsControllerGetSkillByIdUrl = (skillId: number,) => {
 
 
 
-  return `http://localhost:3000/skills/${skillId}`
+  return `${import.meta.env.VITE_API_URL}/skills/${skillId}`
 }
 
 export const skillsControllerGetSkillById = async (skillId: number, options?: RequestInit): Promise<skillsControllerGetSkillByIdResponse> => {
@@ -307,7 +307,7 @@ export const skillsControllerGetSkillById = async (skillId: number, options?: Re
 
 export const getSkillsControllerGetSkillByIdQueryKey = (skillId: number,) => {
     return [
-    `http://localhost:3000/skills/${skillId}`
+    `${import.meta.env.VITE_API_URL}/skills/${skillId}`
     ] as const;
     }
 
@@ -392,7 +392,7 @@ export const getSkillsControllerUpdateSkillUrl = (skillId: number,) => {
 
 
 
-  return `http://localhost:3000/skills/${skillId}`
+  return `${import.meta.env.VITE_API_URL}/skills/${skillId}`
 }
 
 export const skillsControllerUpdateSkill = async (skillId: number,
@@ -493,7 +493,7 @@ export const getSkillsControllerDeleteSkillUrl = (skillId: number,) => {
 
 
 
-  return `http://localhost:3000/skills/${skillId}`
+  return `${import.meta.env.VITE_API_URL}/skills/${skillId}`
 }
 
 export const skillsControllerDeleteSkill = async (skillId: number, options?: RequestInit): Promise<skillsControllerDeleteSkillResponse> => {

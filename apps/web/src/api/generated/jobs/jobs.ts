@@ -68,7 +68,7 @@ export const getJobsControllerListJobsUrl = () => {
 
 
 
-  return `http://localhost:3000/jobs`
+  return `${import.meta.env.VITE_API_URL}/jobs`
 }
 
 export const jobsControllerListJobs = async ( options?: RequestInit): Promise<jobsControllerListJobsResponse> => {
@@ -95,7 +95,7 @@ export const jobsControllerListJobs = async ( options?: RequestInit): Promise<jo
 
 export const getJobsControllerListJobsQueryKey = () => {
     return [
-    `http://localhost:3000/jobs`
+    `${import.meta.env.VITE_API_URL}/jobs`
     ] as const;
     }
 
@@ -180,7 +180,7 @@ export const getJobsControllerCreateJobUrl = () => {
 
 
 
-  return `http://localhost:3000/jobs`
+  return `${import.meta.env.VITE_API_URL}/jobs`
 }
 
 export const jobsControllerCreateJob = async (jobCreateInputDTO: JobCreateInputDTO, options?: RequestInit): Promise<jobsControllerCreateJobResponse> => {
@@ -280,7 +280,7 @@ export const getJobsControllerGetJobsByIDUrl = (jobId: number,) => {
 
 
 
-  return `http://localhost:3000/jobs/${jobId}`
+  return `${import.meta.env.VITE_API_URL}/jobs/${jobId}`
 }
 
 export const jobsControllerGetJobsByID = async (jobId: number, options?: RequestInit): Promise<jobsControllerGetJobsByIDResponse> => {
@@ -307,7 +307,7 @@ export const jobsControllerGetJobsByID = async (jobId: number, options?: Request
 
 export const getJobsControllerGetJobsByIDQueryKey = (jobId: number,) => {
     return [
-    `http://localhost:3000/jobs/${jobId}`
+    `${import.meta.env.VITE_API_URL}/jobs/${jobId}`
     ] as const;
     }
 
@@ -392,7 +392,7 @@ export const getJobsControllerUpdateJobUrl = (jobId: number,) => {
 
 
 
-  return `http://localhost:3000/jobs/${jobId}`
+  return `${import.meta.env.VITE_API_URL}/jobs/${jobId}`
 }
 
 export const jobsControllerUpdateJob = async (jobId: number,
@@ -493,7 +493,7 @@ export const getJobsControllerDeleteJobUrl = (jobId: number,) => {
 
 
 
-  return `http://localhost:3000/jobs/${jobId}`
+  return `${import.meta.env.VITE_API_URL}/jobs/${jobId}`
 }
 
 export const jobsControllerDeleteJob = async (jobId: number, options?: RequestInit): Promise<jobsControllerDeleteJobResponse> => {
@@ -579,7 +579,7 @@ export const getJobsControllerReRunAiClassificationUrl = (jobId: number,) => {
 
 
 
-  return `http://localhost:3000/jobs/${jobId}/re-run-ai`
+  return `${import.meta.env.VITE_API_URL}/jobs/${jobId}/re-run-ai`
 }
 
 export const jobsControllerReRunAiClassification = async (jobId: number, options?: RequestInit): Promise<jobsControllerReRunAiClassificationResponse> => {

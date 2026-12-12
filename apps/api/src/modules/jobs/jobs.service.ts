@@ -26,7 +26,7 @@ export class JobsService {
     public async GetJobByID(id: number): Promise<JobItemByIdDTO> {
         const result = await this.db.client.Jobs
             .where({ id: id })
-            .include("jobSkills", jSkills => jSkills.include("skill"))
+            .include("jobSkills", jSkills => jSkills.include("skill").orderBy(jSkill => jSkill.relevance.desc()))
             .include("jobsHistories")
             .include("kanbanStatus")
             .firstOrThrow();

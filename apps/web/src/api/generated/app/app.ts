@@ -56,7 +56,7 @@ export const getAppControllerGetHelloUrl = () => {
 
 
 
-  return `http://localhost:3000/`
+  return `${import.meta.env.VITE_API_URL}/`
 }
 
 export const appControllerGetHello = async ( options?: RequestInit): Promise<appControllerGetHelloResponse> => {
@@ -83,7 +83,7 @@ export const appControllerGetHello = async ( options?: RequestInit): Promise<app
 
 export const getAppControllerGetHelloQueryKey = () => {
     return [
-    `http://localhost:3000/`
+    `${import.meta.env.VITE_API_URL}/`
     ] as const;
     }
 

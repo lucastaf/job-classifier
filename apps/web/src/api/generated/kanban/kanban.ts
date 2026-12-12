@@ -67,7 +67,7 @@ export const getKanbanControllerListColumnsUrl = () => {
 
 
 
-  return `http://localhost:3000/kanban`
+  return `${import.meta.env.VITE_API_URL}/kanban`
 }
 
 export const kanbanControllerListColumns = async ( options?: RequestInit): Promise<kanbanControllerListColumnsResponse> => {
@@ -94,7 +94,7 @@ export const kanbanControllerListColumns = async ( options?: RequestInit): Promi
 
 export const getKanbanControllerListColumnsQueryKey = () => {
     return [
-    `http://localhost:3000/kanban`
+    `${import.meta.env.VITE_API_URL}/kanban`
     ] as const;
     }
 
@@ -179,7 +179,7 @@ export const getKanbanControllerCreateColumnUrl = () => {
 
 
 
-  return `http://localhost:3000/kanban`
+  return `${import.meta.env.VITE_API_URL}/kanban`
 }
 
 export const kanbanControllerCreateColumn = async (kanbanCreateInputDTO: KanbanCreateInputDTO, options?: RequestInit): Promise<kanbanControllerCreateColumnResponse> => {
@@ -279,7 +279,7 @@ export const getKanbanControllerGetJobsKanbanUrl = () => {
 
 
 
-  return `http://localhost:3000/kanban/jobs`
+  return `${import.meta.env.VITE_API_URL}/kanban/jobs`
 }
 
 export const kanbanControllerGetJobsKanban = async ( options?: RequestInit): Promise<kanbanControllerGetJobsKanbanResponse> => {
@@ -306,7 +306,7 @@ export const kanbanControllerGetJobsKanban = async ( options?: RequestInit): Pro
 
 export const getKanbanControllerGetJobsKanbanQueryKey = () => {
     return [
-    `http://localhost:3000/kanban/jobs`
+    `${import.meta.env.VITE_API_URL}/kanban/jobs`
     ] as const;
     }
 
@@ -391,7 +391,7 @@ export const getKanbanControllerUpdateColumnUrl = (columnId: number,) => {
 
 
 
-  return `http://localhost:3000/kanban/${columnId}`
+  return `${import.meta.env.VITE_API_URL}/kanban/${columnId}`
 }
 
 export const kanbanControllerUpdateColumn = async (columnId: number,
@@ -492,7 +492,7 @@ export const getKanbanControllerDeleteColumnUrl = (columnId: number,) => {
 
 
 
-  return `http://localhost:3000/kanban/${columnId}`
+  return `${import.meta.env.VITE_API_URL}/kanban/${columnId}`
 }
 
 export const kanbanControllerDeleteColumn = async (columnId: number, options?: RequestInit): Promise<kanbanControllerDeleteColumnResponse> => {

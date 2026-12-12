@@ -1,8 +1,9 @@
 import type { JobSkillsDTO } from "@/api/generated/models";
 import { Rating } from "@/components/reui/rating";
+import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardTitle } from "@/components/ui/card";
 import { Button } from "@/ui/button";
-import { Badge, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { useMemo } from "react";
 
 export default function JobHeader(props: {
