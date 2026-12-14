@@ -35,7 +35,21 @@ export async function JobCreatedWorker(jobID: number) {
         `
     })
 
-    await db.JobSkills.createAll(output.technologies.map(tech => ({
+    const alreadyCreatedJobSkillsIds = (await db.JobSkills
+        .where({ jobId: jobID })
+        .all())
+        .map(skill => skill.skillId)
+    const notCreatedJobSkills = output.technologies.filter(tech => !alreadyCreatedJobSkillsIds.includes(tech.id))
+    const alreadyCreatedOutputSkills = output.technologies.filter(tech => alreadyCreatedJobSkillsIds.includes(tech.id))
+
+
+    for (const tech of alreadyCreatedOutputSkills) {
+        await db.JobSkills
+            .where({ jobId: jobID, skillId: tech.id })
+            .update({ relevance: tech.confidence })
+    }
+
+    await db.JobSkills.createAll(notCreatedJobSkills.map(tech => ({
         jobId: jobID,
         relevance: tech.confidence,
         skillId: tech.id

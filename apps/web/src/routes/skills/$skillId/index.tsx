@@ -94,6 +94,7 @@ function RouteComponent() {
         </div>
         <div className="flex-1">
           <SkillsSideMenu
+            skillId={skillId}
             onEditClick={() => {
               setOpenEditModal(true);
             }}

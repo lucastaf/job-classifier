@@ -2,6 +2,7 @@ import { Body, Controller, Delete, Get, Param, Patch, Post } from "@nestjs/commo
 import { JobsService } from "./jobs.service.js";
 import { JobCreateInputDTO, JobItemByIdDTO, JobItemOutputDTO, JobsListItemDTO, JobUpdateInputDTO } from "./dto/jobs-item.dto.js";
 import { ApiOkResponse } from "@nestjs/swagger";
+import { AttachSkillDTO } from "./dto/attach-skill.dto.js";
 
 @Controller("/jobs")
 export class JobsController {
@@ -44,6 +45,11 @@ export class JobsController {
     })
     public UpdateJob(@Param("job_id") id: number, @Body() body: JobUpdateInputDTO): Promise<JobItemOutputDTO | null> {
         return this.service.UpdateJob(id, body);
+    }
+
+    @Patch("/:job_id/attach-skill")
+    public AttachSkill(@Param("job_id") id: number, @Body() body: AttachSkillDTO) {
+        return this.service.AttachSkill(id, body.skillId, body.relevance);
     }
 
     @Delete("/:job_id")

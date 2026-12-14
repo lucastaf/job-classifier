@@ -380,6 +380,26 @@ paths:
           description: ""
       tags:
         - Jobs
+  /jobs/{job_id}/attach-skill:
+    patch:
+      operationId: JobsController_AttachSkill
+      parameters:
+        - name: job_id
+          required: true
+          in: path
+          schema:
+            type: number
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AttachSkillDTO"
+      responses:
+        "200":
+          description: ""
+      tags:
+        - Jobs
 info:
   title: Job Classifier API
   description: Documentação da API
@@ -1070,3 +1090,13 @@ components:
           example: 2024-08-17T14:32:10.000Z
         kanbanStatusId:
           type: number
+    AttachSkillDTO:
+      type: object
+      properties:
+        skillId:
+          type: number
+        relevance:
+          type: number
+      required:
+        - skillId
+        - relevance

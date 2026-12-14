@@ -22,7 +22,7 @@ import { skillEditSchema } from "./skill-edit-schema";
 export default function SkillEditModal(props: {
   open: boolean;
   setOpen: (state: boolean) => void;
-  initialData?: SkillItemByIDOutputDTO;
+  initialData?: Partial<SkillItemByIDOutputDTO>;
   onSubmit: (data: z.infer<typeof skillEditSchema>) => void;
 }) {
   const { initialData: data, open, setOpen, onSubmit } = props;

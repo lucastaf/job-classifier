@@ -2,15 +2,22 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import SkillsOverview, { type SkillOverviewProps } from "./skills-overview";
 import SkillsHistory from "./skills-history";
 import { Button } from "@/components/ui/button";
-import { Pencil } from "lucide-react";
+import { Pencil, Trash } from "lucide-react";
 import type { historyItem } from "@/components/history-component";
+import { useConfirmDialog } from "@/components/dialogs/confirm-action-modal";
+import { skillsControllerDeleteSkill } from "@/api/generated";
+import toast from "react-hot-toast";
+import { useNavigate, useRouter } from "@tanstack/react-router";
 
 export default function SkillsSideMenu(props: {
   onEditClick: () => void;
+  skillId: number;
   overviewData: SkillOverviewProps | undefined;
   historyData: historyItem[] | undefined;
 }) {
-  const { onEditClick, overviewData, historyData } = props;
+  const { onEditClick, overviewData, historyData, skillId } = props;
+  const { confirm } = useConfirmDialog();
+  const navigate = useNavigate();
 
   return (
     <Tabs className="h-full">
@@ -20,9 +27,29 @@ export default function SkillsSideMenu(props: {
           <TabsTrigger value="history">History</TabsTrigger>
         </TabsList>
         <div className="flex flex-1 justify-end">
-          <Button onClick={onEditClick} size="icon" className={"ml-auto"}>
-            <Pencil />
-          </Button>
+          <div>
+            <Button onClick={onEditClick} size="icon" className={"mr-1"}>
+              <Pencil />
+            </Button>
+            <Button
+              onClick={async () => {
+                const response = await confirm(`Delete skill?`);
+                if (response) {
+                  skillsControllerDeleteSkill(skillId).then(() => {
+                    toast.success("Skill deleted");
+                    navigate({
+                      to: "/skills",
+                    });
+                  });
+                }
+              }}
+              size="icon"
+              variant={"destructive"}
+              className={"ml-auto"}
+            >
+              <Trash />
+            </Button>
+          </div>
         </div>
       </div>
       {overviewData && (

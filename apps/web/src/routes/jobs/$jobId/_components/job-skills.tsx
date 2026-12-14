@@ -1,8 +1,14 @@
-import { jobsControllerReRunAiClassification } from "@/api/generated";
+import {
+  jobsControllerAttachSkill,
+  jobsControllerReRunAiClassification,
+  skillsControllerCreateSkill,
+} from "@/api/generated";
+import SkillEditModal from "@/components/skills/skill-edit-modal";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/ui/button";
 import { Plus, RefreshCcw } from "lucide-react";
+import { useState } from "react";
 import toast from "react-hot-toast";
 
 export type JobSkillsSkillsProps = Array<{
@@ -46,9 +52,15 @@ export default function JobSkills(props: {
             />
           ))}
         <div className="mt-8 mb-2">Additional Skills:</div>
-        {additionalSkills.map((skill) => (
-          <AdditionalSkills skillName={skill.name} />
-        ))}
+        {additionalSkills
+          .sort((a, b) => b.relevante - a.relevante)
+          .map((skill) => (
+            <AdditionalSkills
+              skillName={skill.name}
+              jobId={jobId}
+              relevance={skill.relevante}
+            />
+          ))}
       </CardContent>
     </Card>
   );
@@ -65,15 +77,48 @@ function SkillStatus(props: { skillName: string; skillPercentagem: number }) {
   );
 }
 
-function AdditionalSkills(props: { skillName: string }) {
-  const { skillName } = props;
+function AdditionalSkills(props: {
+  skillName: string;
+  relevance: number;
+  jobId: number;
+}) {
+  const { skillName, jobId, relevance } = props;
+  const [openModal, setOpenModal] = useState(false);
 
   return (
-    <div className="gap-2 mb-1 flex justify-between">
-      {skillName}
-      <Button size="sm">
-        <Plus />
-      </Button>
-    </div>
+    <>
+      <SkillEditModal
+        onSubmit={(data) => {
+          skillsControllerCreateSkill(data).then((res) => {
+            jobsControllerAttachSkill(jobId, {
+              relevance: relevance,
+              skillId: res.data.id,
+            }).then(() => {
+              setOpenModal(false);
+              toast.success("Skill Added");
+            });
+          });
+        }}
+        open={openModal}
+        setOpen={setOpenModal}
+        initialData={{
+          name: skillName,
+        }}
+      />
+      <div className="gap-2 mb-1 grid grid-cols-5">
+        <div className="col-span-2">{skillName}</div>
+        <div className="col-span-3 flex items-center">
+          <Progress className="w-full " value={relevance} />
+          <Button
+            onClick={() => {
+              setOpenModal(true);
+            }}
+            size="sm"
+          >
+            <Plus />
+          </Button>
+        </div>
+      </div>
+    </>
   );
 }

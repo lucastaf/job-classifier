@@ -41,7 +41,7 @@ export function ConfirmDialogProvider({
     <ConfirmDialogContext.Provider value={{ confirm }}>
       {children}
 
-      <Dialog open={isOpen}>
+      <Dialog open={isOpen} onOpenChange={() => handleResponse(false)}>
         <DialogContent>
           <p>{message}</p>
 

@@ -25,6 +25,7 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  AttachSkillDTO,
   JobCreateInputDTO,
   JobItemByIdDTO,
   JobItemOutputDTO,
@@ -647,4 +648,105 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
         TContext
       > => {
       return useMutation(getJobsControllerReRunAiClassificationMutationOptions(options), queryClient);
+    }
+    export type jobsControllerAttachSkillResponse200 = {
+  data: void
+  status: 200
+}
+
+export type jobsControllerAttachSkillResponseSuccess = (jobsControllerAttachSkillResponse200) & {
+  headers: Headers;
+};
+;
+
+export type jobsControllerAttachSkillResponse = (jobsControllerAttachSkillResponseSuccess)
+
+export const getJobsControllerAttachSkillUrl = (jobId: number,) => {
+
+
+
+
+  return `${import.meta.env.VITE_API_URL}/jobs/${jobId}/attach-skill`
+}
+
+export const jobsControllerAttachSkill = async (jobId: number,
+    attachSkillDTO: AttachSkillDTO, options?: RequestInit): Promise<jobsControllerAttachSkillResponse> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+const res = await fetch(getJobsControllerAttachSkillUrl(jobId),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(attachSkillDTO)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: jobsControllerAttachSkillResponse['data'] = body ? JSON.parse(body) : undefined
+  return { data, status: res.status, headers: res.headers } as jobsControllerAttachSkillResponse
+}
+
+
+
+
+
+export const getJobsControllerAttachSkillMutationKey = () => ['jobsControllerAttachSkill'] as const;
+
+export const getJobsControllerAttachSkillMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof jobsControllerAttachSkill>>, TError,JobsControllerAttachSkillMutationVariables, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof jobsControllerAttachSkill>>, TError,JobsControllerAttachSkillMutationVariables, TContext> => {
+
+const mutationKey = getJobsControllerAttachSkillMutationKey();
+const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, fetch: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof jobsControllerAttachSkill>>, JobsControllerAttachSkillMutationVariables> = (props) => {
+          const {jobId,data} = props ?? {};
+
+          return  jobsControllerAttachSkill(jobId,data,fetchOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type JobsControllerAttachSkillMutationResult = NonNullable<Awaited<ReturnType<typeof jobsControllerAttachSkill>>>
+    export type JobsControllerAttachSkillMutationBody = AttachSkillDTO
+    export type JobsControllerAttachSkillMutationError = unknown
+    export type JobsControllerAttachSkillMutationVariables = {jobId: number;data: AttachSkillDTO}
+
+    export const useJobsControllerAttachSkill = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof jobsControllerAttachSkill>>, TError,JobsControllerAttachSkillMutationVariables, TContext>, fetch?: RequestInit}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof jobsControllerAttachSkill>>,
+        TError,
+        JobsControllerAttachSkillMutationVariables,
+        TContext
+      > => {
+      return useMutation(getJobsControllerAttachSkillMutationOptions(options), queryClient);
     }

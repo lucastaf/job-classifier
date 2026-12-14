@@ -6,6 +6,7 @@
  * OpenAPI spec version: 1.0
  */
 
+export * from './attachSkillDTO';
 export * from './jobCreateInputDTO';
 export * from './jobCreateInputDTOCompanyName';
 export * from './jobCreateInputDTOEmail';

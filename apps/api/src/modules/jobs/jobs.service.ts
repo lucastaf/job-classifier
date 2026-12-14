@@ -90,6 +90,45 @@ export class JobsService {
             .delete()
     }
 
+    public async AttachSkill(jobId: number, skillId: number, relevance: number) {
+        const jobMetadataQuery = await this.db.client.Jobs
+            .where({ id: jobId })
+            .select("metadata")
+            .firstOrThrow()
+        const skillQuery = await this.db.client.Skills
+            .where({ id: skillId })
+            .select("name")
+            .firstOrThrow()
+
+        if (jobMetadataQuery.metadata?.suggestedSkills.some(skill => skill.name == skillQuery.name)) {
+            const filteredSkills = jobMetadataQuery.metadata.suggestedSkills.filter(skill => skill.name != skillQuery.name)
+            await this.db.client.Jobs
+                .where({ id: jobId })
+                .update({
+                    metadata: {
+                        ...jobMetadataQuery.metadata,
+                        suggestedSkills: filteredSkills
+                    }
+                })
+        }
+
+
+        const updatedJobSkill = await this.db.client.JobSkills
+            .where({ jobId: jobId, skillId: skillId })
+            .update({ relevance: relevance })
+
+        if (updatedJobSkill) {
+            return updatedJobSkill;
+        }
+
+        const newJobSkill = await this.db.client.JobSkills.create({
+            jobId: jobId,
+            relevance: relevance,
+            skillId: skillId
+        })
+        return newJobSkill;
+    }
+
 
     public ReRunAIClassification(id: number) {
         this._dispatchAIClassification(id);
