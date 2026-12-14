@@ -3,9 +3,7 @@
 import { Kanban, KanbanBoard, KanbanOverlay } from "@/components/reui/kanban";
 import { useEffect, useMemo, useState } from "react";
 
-import {
-  useKanbanControllerGetJobsKanban,
-} from "@/api/generated";
+import { useKanbanControllerGetJobsKanban } from "@/api/generated";
 import type { KanbanJob } from "@/api/generated/models";
 import { useJobsControllerUpdateJobMutated } from "@/api/mutations/jobs-mutations";
 import toast from "react-hot-toast";
@@ -57,6 +55,7 @@ export function JobsKanban() {
           });
         } catch (error) {
           // Rollback: restaura o estado anterior
+          console.error(error);
           setColumns(meta.previousValue);
 
           toast.error("Error trying to move the job");
@@ -64,7 +63,9 @@ export function JobsKanban() {
       }}
       getItemValue={(item) => String(item.id)}
     >
-      <KanbanBoard className={`grid auto-rows-fr grid-cols-${orderedKanban.length}`}>
+      <KanbanBoard
+        className={`grid auto-rows-fr grid-cols-${orderedKanban.length}`}
+      >
         {orderedKanban?.map((column) => {
           if (!columns[column.id]) return;
           return (

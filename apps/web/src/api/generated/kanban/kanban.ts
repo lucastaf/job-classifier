@@ -6,18 +6,14 @@
  * OpenAPI spec version: 1.0
  */
 import {
-  matchQuery,
   useMutation,
-  useQuery,
-  useQueryClient
+  useQuery
 } from '@tanstack/react-query';
 import type {
   DataTag,
   DefinedInitialDataOptions,
   DefinedUseQueryResult,
-  InvalidateOptions,
   MutationFunction,
-  MutationFunctionContext,
   QueryClient,
   QueryFunction,
   QueryKey,
@@ -162,17 +158,6 @@ export function useKanbanControllerListColumns<TData = Awaited<ReturnType<typeof
 }
 
 
-/**
- * @summary Invalidates the {@link useKanbanControllerListColumns} query
- */
-export const invalidateKanbanControllerListColumns = async (
- queryClient: QueryClient,  options?: InvalidateOptions
-  ): Promise<QueryClient> => {
-
-  await queryClient.invalidateQueries({ queryKey: getKanbanControllerListColumnsQueryKey() }, options);
-
-  return queryClient;
-}
 
 
 
@@ -236,7 +221,7 @@ const res = await fetch(getKanbanControllerCreateColumnUrl(),
 export const getKanbanControllerCreateColumnMutationKey = () => ['kanbanControllerCreateColumn'] as const;
 
 export const getKanbanControllerCreateColumnMutationOptions = <TError = unknown,
-    TContext = unknown>(queryClient: QueryClient, options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof kanbanControllerCreateColumn>>, TError,KanbanControllerCreateColumnMutationVariables, TContext>, skipInvalidation?: boolean, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof kanbanControllerCreateColumn>>, TError,KanbanControllerCreateColumnMutationVariables, TContext>, fetch?: RequestInit}
 ): UseMutationOptions<Awaited<ReturnType<typeof kanbanControllerCreateColumn>>, TError,KanbanControllerCreateColumnMutationVariables, TContext> => {
 
 const mutationKey = getKanbanControllerCreateColumnMutationKey();
@@ -255,17 +240,12 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
           return  kanbanControllerCreateColumn(data,fetchOptions)
         }
 
-  const onSuccess = (data: Awaited<ReturnType<typeof kanbanControllerCreateColumn>>, variables: KanbanControllerCreateColumnMutationVariables, onMutateResult: TContext, context: MutationFunctionContext) => {
-        if (!options?.skipInvalidation) {
-        queryClient.invalidateQueries({ predicate: (query) => [getKanbanControllerListColumnsQueryKey(), getKanbanControllerGetJobsKanbanQueryKey()].some((queryKey) => matchQuery({ queryKey }, query)) });
-        }
-        mutationOptions?.onSuccess?.(data, variables, onMutateResult, context);
-      };
 
 
 
 
-  return  { ...mutationOptions, mutationFn, onSuccess }}
+
+  return  { mutationFn, ...mutationOptions }}
 
     export type KanbanControllerCreateColumnMutationResult = NonNullable<Awaited<ReturnType<typeof kanbanControllerCreateColumn>>>
     export type KanbanControllerCreateColumnMutationBody = KanbanCreateInputDTO
@@ -273,15 +253,14 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
     export type KanbanControllerCreateColumnMutationVariables = {data: KanbanCreateInputDTO}
 
     export const useKanbanControllerCreateColumn = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof kanbanControllerCreateColumn>>, TError,KanbanControllerCreateColumnMutationVariables, TContext>, skipInvalidation?: boolean, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof kanbanControllerCreateColumn>>, TError,KanbanControllerCreateColumnMutationVariables, TContext>, fetch?: RequestInit}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof kanbanControllerCreateColumn>>,
         TError,
         KanbanControllerCreateColumnMutationVariables,
         TContext
       > => {
-      const backupQueryClient = useQueryClient();
-      return useMutation(getKanbanControllerCreateColumnMutationOptions(queryClient ?? backupQueryClient, options), queryClient);
+      return useMutation(getKanbanControllerCreateColumnMutationOptions(options), queryClient);
     }
     export type kanbanControllerGetJobsKanbanResponse200 = {
   data: KanbanWithJobsOutputDTO[]
@@ -391,17 +370,6 @@ export function useKanbanControllerGetJobsKanban<TData = Awaited<ReturnType<type
 }
 
 
-/**
- * @summary Invalidates the {@link useKanbanControllerGetJobsKanban} query
- */
-export const invalidateKanbanControllerGetJobsKanban = async (
- queryClient: QueryClient,  options?: InvalidateOptions
-  ): Promise<QueryClient> => {
-
-  await queryClient.invalidateQueries({ queryKey: getKanbanControllerGetJobsKanbanQueryKey() }, options);
-
-  return queryClient;
-}
 
 
 

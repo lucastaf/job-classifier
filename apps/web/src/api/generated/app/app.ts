@@ -12,7 +12,6 @@ import type {
   DataTag,
   DefinedInitialDataOptions,
   DefinedUseQueryResult,
-  InvalidateOptions,
   QueryClient,
   QueryFunction,
   QueryKey,
@@ -148,17 +147,6 @@ export function useAppControllerGetHello<TData = Awaited<ReturnType<typeof appCo
 }
 
 
-/**
- * @summary Invalidates the {@link useAppControllerGetHello} query
- */
-export const invalidateAppControllerGetHello = async (
- queryClient: QueryClient,  options?: InvalidateOptions
-  ): Promise<QueryClient> => {
-
-  await queryClient.invalidateQueries({ queryKey: getAppControllerGetHelloQueryKey() }, options);
-
-  return queryClient;
-}
 
 
 
