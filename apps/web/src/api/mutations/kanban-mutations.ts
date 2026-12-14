@@ -1,57 +1,15 @@
-import { useQueryClient } from "@tanstack/react-query";
 import { getKanbanControllerGetJobsKanbanQueryKey, getKanbanControllerListColumnsQueryKey, useKanbanControllerCreateColumn, useKanbanControllerDeleteColumn, useKanbanControllerUpdateColumn } from "../generated";
+import { withInvalidation } from "./mutation-builder";
 
-export function useKanbanControllerCreateColumnMutated() {
-    const queryClient = useQueryClient();
+export const useKanbanControllerCreateColumnMutated = withInvalidation(useKanbanControllerCreateColumn, () => ([
+    getKanbanControllerListColumnsQueryKey()
+]))
 
-    return useKanbanControllerCreateColumn({
-        mutation: {
-            onSuccess: async (_result, Variables) => {
-                await Promise.all([
-                    queryClient.invalidateQueries({
-                        queryKey: getKanbanControllerListColumnsQueryKey(),
-                    }),
-                ]);
-            },
-        },
-    });
-}
+export const useKanbanControllerDeleteColumnMutated = withInvalidation(useKanbanControllerDeleteColumn, () => ([
+    getKanbanControllerListColumnsQueryKey(), getKanbanControllerGetJobsKanbanQueryKey()
+]))
 
-export function useKanbanControllerDeleteColumnMutated() {
-    const queryClient = useQueryClient();
+export const useKanbanControllerUpdateColumnMutated = withInvalidation(useKanbanControllerUpdateColumn, () => ([
+    getKanbanControllerListColumnsQueryKey(), getKanbanControllerGetJobsKanbanQueryKey()
+]))
 
-    return useKanbanControllerDeleteColumn({
-        mutation: {
-            onSuccess: async (_result, Variables) => {
-                await Promise.all([
-                    queryClient.invalidateQueries({
-                        queryKey: getKanbanControllerListColumnsQueryKey(),
-                    }),
-                    queryClient.invalidateQueries({
-                        queryKey: getKanbanControllerGetJobsKanbanQueryKey(),
-                    }),
-                ]);
-            },
-        },
-    });
-}
-
-export function useKanbanControllerUpdateColumnMutated() {
-    const queryClient = useQueryClient();
-
-    return useKanbanControllerUpdateColumn({
-        mutation: {
-            onSuccess: async (_result, Variables) => {
-                await Promise.all([
-                    queryClient.invalidateQueries({
-                        queryKey: getKanbanControllerListColumnsQueryKey(),
-                    }),
-                    queryClient.invalidateQueries({
-                        queryKey: getKanbanControllerGetJobsKanbanQueryKey(),
-                    }),
-                ]);
-            },
-        },
-    });
-
-}

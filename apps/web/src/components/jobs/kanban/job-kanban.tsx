@@ -10,10 +10,11 @@ import {
 import type { KanbanJob } from "@/api/generated/models";
 import toast from "react-hot-toast";
 import TaskColumn from "./task-column";
+import { useKanbanControllerUpdateJobMutated } from "@/api/mutations/jobs-mutations";
 
 export function JobsKanban() {
   const kanbanData = useKanbanControllerGetJobsKanban();
-  const { mutateAsync: moveJob } = useJobsControllerUpdateJob();
+  const { mutateAsync: moveJob } = useKanbanControllerUpdateJobMutated();
 
   const columnsMemo = useMemo<Record<string, KanbanJob[]> | undefined>(() => {
     if (kanbanData.data?.data) {
