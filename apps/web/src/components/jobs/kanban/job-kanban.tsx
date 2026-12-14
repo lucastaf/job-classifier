@@ -4,17 +4,16 @@ import { Kanban, KanbanBoard, KanbanOverlay } from "@/components/reui/kanban";
 import { useEffect, useMemo, useState } from "react";
 
 import {
-  useJobsControllerUpdateJob,
   useKanbanControllerGetJobsKanban,
 } from "@/api/generated";
 import type { KanbanJob } from "@/api/generated/models";
+import { useJobsControllerUpdateJobMutated } from "@/api/mutations/jobs-mutations";
 import toast from "react-hot-toast";
 import TaskColumn from "./task-column";
-import { useKanbanControllerUpdateJobMutated } from "@/api/mutations/jobs-mutations";
 
 export function JobsKanban() {
   const kanbanData = useKanbanControllerGetJobsKanban();
-  const { mutateAsync: moveJob } = useKanbanControllerUpdateJobMutated();
+  const { mutateAsync: moveJob } = useJobsControllerUpdateJobMutated();
 
   const columnsMemo = useMemo<Record<string, KanbanJob[]> | undefined>(() => {
     if (kanbanData.data?.data) {

@@ -1,5 +1,6 @@
-import { skillsControllerCreateSkill, useSkillsControllerListSkills } from "@/api/generated";
+import { useSkillsControllerListSkills } from "@/api/generated";
 import type { SkillCreateInputDTO } from "@/api/generated/models";
+import { useSkillsControllerCreateSkillMutated } from "@/api/mutations/skills-mutations";
 import { Rating } from "@/components/reui/rating";
 import SkillEditModal from "@/components/skills/skill-edit-modal";
 import { Card, CardContent } from "@/components/ui/card";
@@ -22,18 +23,19 @@ export default function SkillsList() {
   const skills = useSkillsControllerListSkills();
   const navigate = useNavigate();
   const [openCreateSkillModal, setOpenCreateSkillModal] = useState(false);
+  const { mutateAsync: createSkillHook } =
+    useSkillsControllerCreateSkillMutated();
 
   const createNewSkill = useCallback((data: SkillCreateInputDTO) => {
-    const creationPromise = skillsControllerCreateSkill(data)
+    const creationPromise = createSkillHook({ data });
     toast.promise(creationPromise, {
       loading: "Creating new skill",
       error: "Error creating new skill",
-      success: "New skill created successfully"
-    })
+      success: "New skill created successfully",
+    });
 
     creationPromise.then(() => setOpenCreateSkillModal(false));
-    
-  },[])
+  }, []);
 
   return (
     <Card>
@@ -44,7 +46,6 @@ export default function SkillsList() {
           onSubmit={(data) => {
             createNewSkill(data);
           }}
-          
         />
         <div className="flex justify-end">
           <Button

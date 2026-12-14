@@ -1,10 +1,17 @@
 import type { historyItem } from "@/components/history-component";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/ui/button";
-import { Pencil } from "lucide-react";
+import { Pencil, Trash } from "lucide-react";
 import JobDescription from "./job-description";
 import JobHistory from "./job-history";
-import JobSkills, { type JobSkillsAdditionalSkillsProps, type JobSkillsSkillsProps } from "./job-skills";
+import JobSkills, {
+  type JobSkillsAdditionalSkillsProps,
+  type JobSkillsSkillsProps,
+} from "./job-skills";
+import { useNavigate } from "@tanstack/react-router";
+import { useJobsControllerDeleteJobMutated } from "@/api/mutations/jobs-mutations";
+import { useConfirmDialog } from "@/components/dialogs/confirm-action-modal";
+import toast from "react-hot-toast";
 
 export default function JobSideMenu(props: {
   jobId: number;
@@ -24,6 +31,10 @@ export default function JobSideMenu(props: {
   const { descriptionData, historyData, skillsData, onEditClick, jobId } =
     props;
 
+  const navigate = useNavigate();
+  const { mutateAsync: deleteJobHook } = useJobsControllerDeleteJobMutated();
+  const { confirm } = useConfirmDialog();
+
   return (
     <Tabs className="h-full">
       <div className="flex">
@@ -33,9 +44,27 @@ export default function JobSideMenu(props: {
           <TabsTrigger value="history">History</TabsTrigger>
         </TabsList>
         <div className="flex flex-1 justify-end">
-          <Button onClick={onEditClick} size="icon" className={"ml-auto"}>
-            <Pencil />
-          </Button>
+          <div>
+            <Button onClick={onEditClick} size="icon" className={"mr-1"}>
+              <Pencil />
+            </Button>
+            <Button
+              onClick={async () => {
+                const res = await confirm("Delete this job application?");
+                if (res) {
+                  deleteJobHook({ jobId }).then(() => {
+                    toast.success("Job deleted");
+                    navigate({ to: "/jobs" });
+                  });
+                }
+              }}
+              size="icon"
+              variant={"destructive"}
+              className={"ml-auto"}
+            >
+              <Trash />
+            </Button>
+          </div>
         </div>
       </div>
       <TabsContent value="description">

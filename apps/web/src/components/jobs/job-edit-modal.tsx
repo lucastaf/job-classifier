@@ -1,8 +1,6 @@
 import { useKanbanControllerListColumns } from "@/api/generated";
 import type {
-  JobCreateInputDTO,
-  JobItemByIdDTO,
-  JobUpdateInputDTO,
+  JobUpdateInputDTO
 } from "@/api/generated/models";
 import { Rating } from "@/components/reui/rating";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
@@ -15,15 +13,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/ui/button";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { format } from "date-fns";
 import { useMemo } from "react";
 import { useForm } from "react-hook-form";
-import { jobSchema } from "./job-create-schema";
-import type z from "zod";
 import toast from "react-hot-toast";
+import type z from "zod";
+import { jobSchema } from "./job-create-schema";
 
 export default function JobEditModal(props: {
   open: boolean;

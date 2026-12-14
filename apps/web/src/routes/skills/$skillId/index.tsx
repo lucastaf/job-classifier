@@ -1,7 +1,4 @@
-import {
-  skillsControllerUpdateSkill,
-  useSkillsControllerGetSkillById,
-} from "@/api/generated";
+import { useSkillsControllerGetSkillById } from "@/api/generated";
 import type { SkillUpdateInputDTO } from "@/api/generated/models";
 import { Rating } from "@/components/reui/rating";
 import RichTextEditor from "@/components/rich-text-editor";
@@ -13,6 +10,7 @@ import { createFileRoute, useParams } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import toast from "react-hot-toast";
 import SkillsSideMenu from "./_components/skills-side-menu";
+import { useSkillsControllerUpdateSkillMutated } from "@/api/mutations/skills-mutations";
 
 export const Route = createFileRoute("/skills/$skillId/")({
   component: RouteComponent,
@@ -32,6 +30,9 @@ function RouteComponent() {
     skillRequest.data?.data.annotations ?? "",
   );
 
+  const { mutateAsync: updateSkillHook } =
+    useSkillsControllerUpdateSkillMutated();
+
   useEffect(() => {
     setEditorContent(skillData?.annotations ?? "");
   }, [skillData]);
@@ -41,7 +42,7 @@ function RouteComponent() {
       const editsJson = getChangedJson<SkillUpdateInputDTO>(skillData!, data);
 
       if (editsJson) {
-        toast.promise(skillsControllerUpdateSkill(skillId, editsJson), {
+        toast.promise(updateSkillHook({ skillId, data: editsJson }), {
           loading: "Saving updates",
           error: "Skill can't be updated",
           success: "Skill Updated successfully",

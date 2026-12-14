@@ -1,8 +1,6 @@
-import {
-  jobsControllerAttachSkill,
-  jobsControllerReRunAiClassification,
-  skillsControllerCreateSkill,
-} from "@/api/generated";
+import { jobsControllerReRunAiClassification } from "@/api/generated";
+import { useJobsControllerAttachSkillMutated } from "@/api/mutations/jobs-mutations";
+import { useSkillsControllerCreateSkillMutated } from "@/api/mutations/skills-mutations";
 import SkillEditModal from "@/components/skills/skill-edit-modal";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -84,15 +82,22 @@ function AdditionalSkills(props: {
 }) {
   const { skillName, jobId, relevance } = props;
   const [openModal, setOpenModal] = useState(false);
+  const { mutateAsync: createSkillHook } =
+    useSkillsControllerCreateSkillMutated();
+  const { mutateAsync: attachSkillHook } =
+    useJobsControllerAttachSkillMutated();
 
   return (
     <>
       <SkillEditModal
         onSubmit={(data) => {
-          skillsControllerCreateSkill(data).then((res) => {
-            jobsControllerAttachSkill(jobId, {
-              relevance: relevance,
-              skillId: res.data.id,
+          createSkillHook({ data }).then((res) => {
+            attachSkillHook({
+              jobId: jobId,
+              data: {
+                relevance: relevance,
+                skillId: res.data.id,
+              },
             }).then(() => {
               setOpenModal(false);
               toast.success("Skill Added");

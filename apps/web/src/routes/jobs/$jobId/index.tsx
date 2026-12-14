@@ -1,7 +1,4 @@
-import {
-  jobsControllerUpdateJob,
-  useJobsControllerGetJobsByID,
-} from "@/api/generated";
+import { useJobsControllerGetJobsByID } from "@/api/generated";
 import RichTextEditor from "@/components/rich-text-editor";
 import { Button } from "@/ui/button";
 import { createFileRoute, useParams } from "@tanstack/react-router";
@@ -15,6 +12,7 @@ import {
 } from "@/api/generated/models";
 import toast from "react-hot-toast";
 import JobEditModal from "../../../components/jobs/job-edit-modal";
+import { useJobsControllerUpdateJobMutated } from "@/api/mutations/jobs-mutations";
 
 export const Route = createFileRoute("/jobs/$jobId/")({
   component: RouteComponent,
@@ -28,6 +26,7 @@ function RouteComponent() {
 
   const JobRequest = useJobsControllerGetJobsByID(JobId);
   const JobData = useMemo(() => JobRequest.data?.data, [JobRequest]);
+  const { mutateAsync: updatedJobHook } = useJobsControllerUpdateJobMutated();
 
   const [editorContent, setEditorContent] = useState(
     JobData?.annotations ?? "",
@@ -43,7 +42,7 @@ function RouteComponent() {
       const editsJson = getChangedJson<JobItemByIdDTO>(JobData!, data);
 
       if (editsJson) {
-        toast.promise(jobsControllerUpdateJob(JobId, editsJson), {
+        toast.promise(updatedJobHook({ jobId: JobId, data: editsJson }), {
           loading: "Saving updates",
           error: "Job can't be updated",
           success: "Job Updated successfully",

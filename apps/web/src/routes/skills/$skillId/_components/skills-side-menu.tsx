@@ -5,9 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Pencil, Trash } from "lucide-react";
 import type { historyItem } from "@/components/history-component";
 import { useConfirmDialog } from "@/components/dialogs/confirm-action-modal";
-import { skillsControllerDeleteSkill } from "@/api/generated";
 import toast from "react-hot-toast";
-import { useNavigate, useRouter } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
+import { useSkillsControllerDeleteSkillMutated } from "@/api/mutations/skills-mutations";
 
 export default function SkillsSideMenu(props: {
   onEditClick: () => void;
@@ -18,6 +18,8 @@ export default function SkillsSideMenu(props: {
   const { onEditClick, overviewData, historyData, skillId } = props;
   const { confirm } = useConfirmDialog();
   const navigate = useNavigate();
+  const { mutateAsync: deleteSkillHook } =
+    useSkillsControllerDeleteSkillMutated();
 
   return (
     <Tabs className="h-full">
@@ -35,7 +37,7 @@ export default function SkillsSideMenu(props: {
               onClick={async () => {
                 const response = await confirm(`Delete skill?`);
                 if (response) {
-                  skillsControllerDeleteSkill(skillId).then(() => {
+                  deleteSkillHook({ skillId }).then(() => {
                     toast.success("Skill deleted");
                     navigate({
                       to: "/skills",
