@@ -6,14 +6,18 @@
  * OpenAPI spec version: 1.0
  */
 import {
+  matchQuery,
   useMutation,
-  useQuery
+  useQuery,
+  useQueryClient
 } from '@tanstack/react-query';
 import type {
   DataTag,
   DefinedInitialDataOptions,
   DefinedUseQueryResult,
+  InvalidateOptions,
   MutationFunction,
+  MutationFunctionContext,
   QueryClient,
   QueryFunction,
   QueryKey,
@@ -160,6 +164,17 @@ export function useJobsControllerListJobs<TData = Awaited<ReturnType<typeof jobs
 }
 
 
+/**
+ * @summary Invalidates the {@link useJobsControllerListJobs} query
+ */
+export const invalidateJobsControllerListJobs = async (
+ queryClient: QueryClient,  options?: InvalidateOptions
+  ): Promise<QueryClient> => {
+
+  await queryClient.invalidateQueries({ queryKey: getJobsControllerListJobsQueryKey() }, options);
+
+  return queryClient;
+}
 
 
 
@@ -223,7 +238,7 @@ const res = await fetch(getJobsControllerCreateJobUrl(),
 export const getJobsControllerCreateJobMutationKey = () => ['jobsControllerCreateJob'] as const;
 
 export const getJobsControllerCreateJobMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof jobsControllerCreateJob>>, TError,JobsControllerCreateJobMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(queryClient: QueryClient, options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof jobsControllerCreateJob>>, TError,JobsControllerCreateJobMutationVariables, TContext>, skipInvalidation?: boolean, fetch?: RequestInit}
 ): UseMutationOptions<Awaited<ReturnType<typeof jobsControllerCreateJob>>, TError,JobsControllerCreateJobMutationVariables, TContext> => {
 
 const mutationKey = getJobsControllerCreateJobMutationKey();
@@ -242,12 +257,17 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
           return  jobsControllerCreateJob(data,fetchOptions)
         }
 
+  const onSuccess = (data: Awaited<ReturnType<typeof jobsControllerCreateJob>>, variables: JobsControllerCreateJobMutationVariables, onMutateResult: TContext, context: MutationFunctionContext) => {
+        if (!options?.skipInvalidation) {
+        queryClient.invalidateQueries({ predicate: (query) => [getJobsControllerListJobsQueryKey(), getKanbanControllerGetJobsKanbanQueryKey()].some((queryKey) => matchQuery({ queryKey }, query)) });
+        }
+        mutationOptions?.onSuccess?.(data, variables, onMutateResult, context);
+      };
 
 
 
 
-
-  return  { mutationFn, ...mutationOptions }}
+  return  { ...mutationOptions, mutationFn, onSuccess }}
 
     export type JobsControllerCreateJobMutationResult = NonNullable<Awaited<ReturnType<typeof jobsControllerCreateJob>>>
     export type JobsControllerCreateJobMutationBody = JobCreateInputDTO
@@ -255,14 +275,15 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
     export type JobsControllerCreateJobMutationVariables = {data: JobCreateInputDTO}
 
     export const useJobsControllerCreateJob = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof jobsControllerCreateJob>>, TError,JobsControllerCreateJobMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof jobsControllerCreateJob>>, TError,JobsControllerCreateJobMutationVariables, TContext>, skipInvalidation?: boolean, fetch?: RequestInit}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof jobsControllerCreateJob>>,
         TError,
         JobsControllerCreateJobMutationVariables,
         TContext
       > => {
-      return useMutation(getJobsControllerCreateJobMutationOptions(options), queryClient);
+      const backupQueryClient = useQueryClient();
+      return useMutation(getJobsControllerCreateJobMutationOptions(queryClient ?? backupQueryClient, options), queryClient);
     }
     export type jobsControllerGetJobsByIDResponse200 = {
   data: JobItemByIdDTO
@@ -372,6 +393,17 @@ export function useJobsControllerGetJobsByID<TData = Awaited<ReturnType<typeof j
 }
 
 
+/**
+ * @summary Invalidates the {@link useJobsControllerGetJobsByID} query
+ */
+export const invalidateJobsControllerGetJobsByID = async (
+ queryClient: QueryClient, jobId: number, options?: InvalidateOptions
+  ): Promise<QueryClient> => {
+
+  await queryClient.invalidateQueries({ queryKey: getJobsControllerGetJobsByIDQueryKey(jobId) }, options);
+
+  return queryClient;
+}
 
 
 
@@ -436,7 +468,7 @@ const res = await fetch(getJobsControllerUpdateJobUrl(jobId),
 export const getJobsControllerUpdateJobMutationKey = () => ['jobsControllerUpdateJob'] as const;
 
 export const getJobsControllerUpdateJobMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof jobsControllerUpdateJob>>, TError,JobsControllerUpdateJobMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(queryClient: QueryClient, options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof jobsControllerUpdateJob>>, TError,JobsControllerUpdateJobMutationVariables, TContext>, skipInvalidation?: boolean, fetch?: RequestInit}
 ): UseMutationOptions<Awaited<ReturnType<typeof jobsControllerUpdateJob>>, TError,JobsControllerUpdateJobMutationVariables, TContext> => {
 
 const mutationKey = getJobsControllerUpdateJobMutationKey();
@@ -455,12 +487,17 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
           return  jobsControllerUpdateJob(jobId,data,fetchOptions)
         }
 
+  const onSuccess = (data: Awaited<ReturnType<typeof jobsControllerUpdateJob>>, variables: JobsControllerUpdateJobMutationVariables, onMutateResult: TContext, context: MutationFunctionContext) => {
+        if (!options?.skipInvalidation) {
+        queryClient.invalidateQueries({ predicate: (query) => [getJobsControllerListJobsQueryKey(), getJobsControllerGetJobsByIDQueryKey(variables.jobId), getKanbanControllerGetJobsKanbanQueryKey()].some((queryKey) => matchQuery({ queryKey }, query)) });
+        }
+        mutationOptions?.onSuccess?.(data, variables, onMutateResult, context);
+      };
 
 
 
 
-
-  return  { mutationFn, ...mutationOptions }}
+  return  { ...mutationOptions, mutationFn, onSuccess }}
 
     export type JobsControllerUpdateJobMutationResult = NonNullable<Awaited<ReturnType<typeof jobsControllerUpdateJob>>>
     export type JobsControllerUpdateJobMutationBody = JobUpdateInputDTO
@@ -468,14 +505,15 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
     export type JobsControllerUpdateJobMutationVariables = {jobId: number;data: JobUpdateInputDTO}
 
     export const useJobsControllerUpdateJob = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof jobsControllerUpdateJob>>, TError,JobsControllerUpdateJobMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof jobsControllerUpdateJob>>, TError,JobsControllerUpdateJobMutationVariables, TContext>, skipInvalidation?: boolean, fetch?: RequestInit}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof jobsControllerUpdateJob>>,
         TError,
         JobsControllerUpdateJobMutationVariables,
         TContext
       > => {
-      return useMutation(getJobsControllerUpdateJobMutationOptions(options), queryClient);
+      const backupQueryClient = useQueryClient();
+      return useMutation(getJobsControllerUpdateJobMutationOptions(queryClient ?? backupQueryClient, options), queryClient);
     }
     export type jobsControllerDeleteJobResponse200 = {
   data: JobItemOutputDTO | null

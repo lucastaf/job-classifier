@@ -13,6 +13,7 @@ import type {
   DataTag,
   DefinedInitialDataOptions,
   DefinedUseQueryResult,
+  InvalidateOptions,
   MutationFunction,
   QueryClient,
   QueryFunction,
@@ -157,6 +158,17 @@ export function useSkillsGroupControllerListGroups<TData = Awaited<ReturnType<ty
 }
 
 
+/**
+ * @summary Invalidates the {@link useSkillsGroupControllerListGroups} query
+ */
+export const invalidateSkillsGroupControllerListGroups = async (
+ queryClient: QueryClient,  options?: InvalidateOptions
+  ): Promise<QueryClient> => {
+
+  await queryClient.invalidateQueries({ queryKey: getSkillsGroupControllerListGroupsQueryKey() }, options);
+
+  return queryClient;
+}
 
 
 

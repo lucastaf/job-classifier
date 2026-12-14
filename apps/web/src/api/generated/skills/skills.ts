@@ -13,6 +13,7 @@ import type {
   DataTag,
   DefinedInitialDataOptions,
   DefinedUseQueryResult,
+  InvalidateOptions,
   MutationFunction,
   QueryClient,
   QueryFunction,
@@ -159,6 +160,17 @@ export function useSkillsControllerListSkills<TData = Awaited<ReturnType<typeof 
 }
 
 
+/**
+ * @summary Invalidates the {@link useSkillsControllerListSkills} query
+ */
+export const invalidateSkillsControllerListSkills = async (
+ queryClient: QueryClient,  options?: InvalidateOptions
+  ): Promise<QueryClient> => {
+
+  await queryClient.invalidateQueries({ queryKey: getSkillsControllerListSkillsQueryKey() }, options);
+
+  return queryClient;
+}
 
 
 
@@ -371,6 +383,17 @@ export function useSkillsControllerGetSkillById<TData = Awaited<ReturnType<typeo
 }
 
 
+/**
+ * @summary Invalidates the {@link useSkillsControllerGetSkillById} query
+ */
+export const invalidateSkillsControllerGetSkillById = async (
+ queryClient: QueryClient, skillId: number, options?: InvalidateOptions
+  ): Promise<QueryClient> => {
+
+  await queryClient.invalidateQueries({ queryKey: getSkillsControllerGetSkillByIdQueryKey(skillId) }, options);
+
+  return queryClient;
+}
 
 
 

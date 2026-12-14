@@ -1,12 +1,10 @@
+import { JobsKanban } from "@/components/jobs/kanban/job-kanban";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { createFileRoute } from "@tanstack/react-router";
-import { JobsList } from "./_components/jobs-list";
-import { Plus, PlusCircle } from "lucide-react";
-import { Button } from "@/ui/button";
 import JobCreateButton from "./_components/job-create-button";
-import { JobsKanban } from "@/components/jobs/kanban/job-kanban";
-import KanbanEditButton from "./_components/kanban-edit-button";
+import { JobsList } from "./_components/jobs-list";
+import KanbanEditButton from "./_components/kanban-edit/kanban-edit-button";
 
 export const Route = createFileRoute("/jobs/")({
   component: RouteComponent,
