@@ -4,7 +4,8 @@ import { createRouter, RouterProvider } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
 import "./index.css";
 import { QueryProvider } from "./api/query-provider";
-import { Toaster } from 'react-hot-toast';
+import { Toaster } from "react-hot-toast";
+import { ThemeProvider } from "./components/theme-provider";
 
 const router = createRouter({
   routeTree,
@@ -12,11 +13,15 @@ const router = createRouter({
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <QueryProvider>
-      <Toaster toastOptions={{
-        position: "top-right"
-      }} />
-      <RouterProvider router={router} />
-    </QueryProvider>
+    <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
+      <QueryProvider>
+        <Toaster
+          toastOptions={{
+            position: "top-right",
+          }}
+        />
+        <RouterProvider router={router} />
+      </QueryProvider>
+    </ThemeProvider>
   </React.StrictMode>,
 );

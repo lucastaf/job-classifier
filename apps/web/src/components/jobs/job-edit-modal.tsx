@@ -87,7 +87,7 @@ export default function JobEditModal(props: {
 
         <div>
           <Label>Description </Label>
-          <Textarea {...register("description")} />
+          <Textarea className="h-80" {...register("description")} />
         </div>
         <div className="flex justify-between gap-4">
           <div className="grow">
