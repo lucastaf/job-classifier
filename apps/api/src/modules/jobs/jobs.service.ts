@@ -13,7 +13,6 @@ export class JobsService {
         this.messaging.publish("job.created", { id: id })
     }
 
-
     public async ListJobs(): Promise<JobsListItemDTO[]> {
         const result = await this.db.client.Jobs
             .select("title", "companyName", "applicationDate", "id")
@@ -27,7 +26,7 @@ export class JobsService {
         const result = await this.db.client.Jobs
             .where({ id: id })
             .include("jobSkills", jSkills => jSkills.include("skill").orderBy(jSkill => jSkill.relevance.desc()))
-            .include("jobsHistories")
+            .include("jobsHistories", (history) => history.orderBy(history => history.createdAt.desc()))
             .include("kanbanStatus")
             .firstOrThrow();
 
@@ -65,11 +64,26 @@ export class JobsService {
             .where({ id: id })
             .firstOrThrow();
 
-        const buildSkillHistoryEntries = fields.map((field) => ({
-            field: field,
-            newValue: String(data[field]),
-            oldValue: String(currentData[field]),
-            jobId: id
+        const buildSkillHistoryEntries = await Promise.all(fields.map(async (field) => {
+            if (field == "kanbanStatusId") {
+                const [newStatus, oldStatus] = await Promise.all([
+                    this.db.client.KanbanStatus.where({ id: data[field] }).firstOrThrow(),
+                    this.db.client.KanbanStatus.where({ id: currentData[field] }).firstOrThrow()
+                ])
+
+                return {
+                    field: field,
+                    newValue: newStatus.columnName,
+                    oldValue: oldStatus.columnName,
+                    jobId: id
+                }
+            }
+            return {
+                field: field,
+                newValue: String(data[field]),
+                oldValue: String(currentData[field]),
+                jobId: id
+            }
         }));
 
         await this.db.client.JobsHistory.createAll(buildSkillHistoryEntries);
