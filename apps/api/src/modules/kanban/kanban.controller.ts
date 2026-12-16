@@ -39,7 +39,6 @@ export class KanbanController {
         type: KanbanItemOutputDTO,
     })
     public createColumn(@Body() body: KanbanCreateInputDTO): Promise<KanbanItemOutputDTO> {
-        console.log(body);
         return this.service.CreateKanbanColumn(body);
     }
 

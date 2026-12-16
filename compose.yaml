@@ -1,4 +1,4 @@
-
+name: job-classifier
 services:
   postgres:
     image: postgres:18

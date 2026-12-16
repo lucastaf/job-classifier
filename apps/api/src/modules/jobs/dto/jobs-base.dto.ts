@@ -6,6 +6,7 @@ import { JobSkillsDTO } from "@/common/dto/jobs-skills-base.dto.js";
 
 export class JobsBaseDTO {
     @ApiProperty({ example: "Full stack developer" })
+    @IsString()
     title: string;
     @ApiProperty({ example: "Software company", type: () => String, nullable: true })
     @IsString()
