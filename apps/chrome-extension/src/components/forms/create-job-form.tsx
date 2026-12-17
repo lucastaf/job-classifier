@@ -1,24 +1,51 @@
+import { jobsControllerCreateJob } from "@/api/generated";
+import { newJobFormStorage } from "@/utils/storage";
 import { useForm } from "react-hook-form";
+import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
-import { jobsControllerCreateJob } from "@/api/generated";
-import type z from "zod";
-import type { createJobSchema, createJobSchemaType } from "./create-job-schema";
-import { Textarea } from "../ui/textarea";
 import { Rating } from "../ui/rating";
-import { format } from "date-fns";
-import { Button } from "../ui/button";
+import { Textarea } from "../ui/textarea";
+import type { createJobSchemaType } from "./create-job-schema";
 
 export default function CreateJobForm() {
-  const { handleSubmit, register, watch, setValue } =
-    useForm<createJobSchemaType>({
-      defaultValues: {
-        title: "",
-        description: "",
-        jobLink: window.location.href,
-        applicationDate: format(new Date(), "yyyy-MM-dd'T'HH:mm"),
+  const {
+    handleSubmit,
+    register,
+    watch,
+    getValues,
+    setValue,
+    subscribe,
+    formState: { isLoading },
+  } = useForm<createJobSchemaType>({
+    defaultValues: async () => {
+      return await newJobFormStorage.getValue();
+    },
+  });
+
+  useEffect(() => {
+    if (isLoading) return;
+
+    if (getValues("jobLink") == "") {
+      browser.tabs
+        .query({
+          active: true,
+          currentWindow: true,
+        })
+        .then(([res]) => {
+          setValue("jobLink", res?.url ?? "");
+        });
+    }
+
+    return subscribe({
+      formState: {
+        values: true,
+      },
+      callback: ({ values }) => {
+        void newJobFormStorage.setValue(values);
       },
     });
+  }, [subscribe, isLoading]);
 
   const onSubmit = useCallback((data: createJobSchemaType) => {
     jobsControllerCreateJob(data);
