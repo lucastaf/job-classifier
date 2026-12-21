@@ -42,7 +42,7 @@ export default function SkillEditModal(props: {
   const availableSkillsGroups = useMemo(() => {
     const data = availableSkillsGroupsRequest.data?.data;
     if (!data) return [];
-    if (!getValues("groupId")) setValue("groupId", data[0].id);
+    if (!getValues("groupId") && data[0]) setValue("groupId", data[0].id);
 
     return (
       data.map((group) => ({

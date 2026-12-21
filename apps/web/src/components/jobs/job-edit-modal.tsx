@@ -1,7 +1,5 @@
 import { useKanbanControllerListColumns } from "@/api/generated";
-import type {
-  JobUpdateInputDTO
-} from "@/api/generated/models";
+import type { JobUpdateInputDTO } from "@/api/generated/models";
 import { Rating } from "@/components/reui/rating";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -52,13 +50,13 @@ export default function JobEditModal(props: {
   });
   const availableKanbanStatus = useKanbanControllerListColumns();
   const kanbanStatuses = useMemo(() => {
-    const data = availableKanbanStatus.data?.data;
-    if (data) {
-      if (!getValues("kanbanStatusId")) {
-        setValue("kanbanStatusId", data[0].id);
+    const kanbanStatusData = availableKanbanStatus.data?.data;
+    if (kanbanStatusData) {
+      if (!getValues("kanbanStatusId") && kanbanStatusData[0]) {
+        setValue("kanbanStatusId", kanbanStatusData[0].id);
       }
       return (
-        data.map((status) => ({
+        kanbanStatusData.map((status) => ({
           label: status.columnName,
           value: String(status.id),
         })) ?? []
@@ -166,9 +164,7 @@ export default function JobEditModal(props: {
               (errors) => {
                 const firstError = Object.values(errors)[0];
 
-                toast.error(
-                  firstError?.message?.toString() ?? "Invalid Form",
-                );
+                toast.error(firstError?.message?.toString() ?? "Invalid Form");
               },
             )}
           >
