@@ -1,6 +1,23 @@
+import type { JobExtractor } from "@/lib/job-extractor/job-extractor";
+import { LinkedinExtractor } from "@/lib/job-extractor/linkeding-extractor";
+
+const extractors: JobExtractor[] = [new LinkedinExtractor] as const;
+
 export default defineContentScript({
-  matches: ['*://*.google.com/*'],
+  matches: extractors.map(extractor => extractor.matchURL),
   main() {
-    console.log('Hello content.');
+    const extractor = extractors.find((item) =>
+      new MatchPattern(item.matchURL).includes(location.href)
+    );
+
+    if (!extractor) return;
+    extractor.init();
+    console.log("Extractor selecionado:", extractor.constructor.name);
+
+    extractor.onJobFind(data => {
+      console.log("Dados encontrados:", data);
+      
+    })
+
   },
 });
