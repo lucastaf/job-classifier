@@ -15,8 +15,9 @@ export default defineContentScript({
     console.log("Extractor selecionado:", extractor.constructor.name);
 
     extractor.onJobFind(data => {
+      browser.runtime.sendMessage({ type: 'JOB_DETECTED', job: data });
       console.log("Dados encontrados:", data);
-      
+
     })
 
   },
