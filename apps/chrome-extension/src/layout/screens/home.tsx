@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { AppScreen } from "@stackflow/plugin-basic-ui";
 import { useStorage } from "@/utils/use-storage";
 import { detectedJobStorage } from "@/utils/storage";
+import { JobDetectionInfo } from "@/components/job-detected";
 
 function Home() {
   const { push } = useFlow();
@@ -10,9 +11,14 @@ function Home() {
 
   return (
     <AppScreen>
-      HOME
-      {detectedJob ? <>JOB DETECTED: {detectedJob.title}</> : <>NO JOB DETECTED</>}
-      <Button onClick={() => push("NEW JOB", {})}>Novo emprego</Button>
+      <div className="text-start text-lg align-middle">💼 JOB Classifier</div>
+      <div className="grid grid-cols-3 my-2">
+        <Button size="sm" onClick={() => push("NEW JOB", {})}>
+          New Job
+        </Button>
+      </div>
+
+      <JobDetectionInfo data={detectedJob} />
     </AppScreen>
   );
 }
