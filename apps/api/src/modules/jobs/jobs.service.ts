@@ -1,6 +1,6 @@
 import { DatabaseService } from "@/infra/db/database.service.js";
 import { Injectable } from "@nestjs/common";
-import { JobCreateInputDTO, JobItemByIdDTO, JobItemOutputDTO, JobsListItemDTO, JobUpdateInputDTO } from "./dto/jobs-item.dto.js";
+import { JobCreateInputDTO, JobItemByIdDTO, JobItemOutputDTO, JobListFilterDTO, JobsListItemDTO, JobUpdateInputDTO } from "./dto/jobs-item.dto.js";
 import { KanbanService } from "../kanban/kanban.service.js";
 import { Temporal } from "temporal-polyfill";
 import { RabbitMQService } from "@/infra/messaging/rabbitmq.service.js";
@@ -13,9 +13,12 @@ export class JobsService {
         this.messaging.publish("job.created", { id: id })
     }
 
-    public async ListJobs(): Promise<JobsListItemDTO[]> {
+    public async ListJobs(filters: JobListFilterDTO): Promise<JobsListItemDTO[]> {
         const result = await this.db.client.Jobs
             .select("title", "companyName", "applicationDate", "id")
+            .where({
+                ...filters
+            })
             .include("kanbanStatus", status => status.select("id", "columnName"))
             .all()
 

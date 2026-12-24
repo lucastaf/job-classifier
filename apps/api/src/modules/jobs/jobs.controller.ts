@@ -1,6 +1,6 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post } from "@nestjs/common";
+import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from "@nestjs/common";
 import { JobsService } from "./jobs.service.js";
-import { JobCreateInputDTO, JobItemByIdDTO, JobItemOutputDTO, JobsListItemDTO, JobUpdateInputDTO } from "./dto/jobs-item.dto.js";
+import { JobCreateInputDTO, JobItemByIdDTO, JobItemOutputDTO, JobListFilterDTO, JobsListItemDTO, JobUpdateInputDTO } from "./dto/jobs-item.dto.js";
 import { ApiOkResponse } from "@nestjs/swagger";
 import { AttachSkillDTO } from "./dto/attach-skill.dto.js";
 
@@ -13,8 +13,8 @@ export class JobsController {
         type: JobsListItemDTO,
         isArray: true
     })
-    public ListJobs(): Promise<JobsListItemDTO[]> {
-        return this.service.ListJobs();
+    public ListJobs(@Query() filters : JobListFilterDTO): Promise<JobsListItemDTO[]> {
+        return this.service.ListJobs(filters);
     }
 
     @Get("/:job_id")

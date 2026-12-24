@@ -272,7 +272,36 @@ paths:
   /jobs:
     get:
       operationId: JobsController_ListJobs
-      parameters: []
+      parameters:
+        - name: title
+          required: false
+          in: query
+          schema:
+            example: Full stack developer
+            type: string
+        - name: companyName
+          required: false
+          in: query
+          schema:
+            nullable: true
+            example: Software company
+            type: string
+        - name: jobLink
+          required: false
+          in: query
+          schema:
+            example: https://linkedin.com
+            type: string
+        - name: kanbanStatusId
+          required: false
+          in: query
+          schema:
+            type: number
+        - name: id
+          required: false
+          in: query
+          schema:
+            type: number
       responses:
         "200":
           description: ""
