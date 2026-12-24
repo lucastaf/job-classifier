@@ -7,6 +7,7 @@ import { Label } from "../ui/label";
 import { Rating } from "../ui/rating";
 import { Textarea } from "../ui/textarea";
 import type { createJobSchemaType } from "./create-job-schema";
+import { CreateJob } from "@/lib/create-job";
 
 export default function CreateJobForm() {
   const {
@@ -48,7 +49,7 @@ export default function CreateJobForm() {
   }, [subscribe, isLoading]);
 
   const onSubmit = useCallback((data: createJobSchemaType) => {
-    jobsControllerCreateJob(data);
+    CreateJob(data);
   }, []);
 
   return (

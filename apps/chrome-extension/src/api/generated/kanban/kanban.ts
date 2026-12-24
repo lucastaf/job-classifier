@@ -10,9 +10,14 @@ import {
   useQuery
 } from '@tanstack/react-query';
 import type {
+  DataTag,
+  DefinedInitialDataOptions,
+  DefinedUseQueryResult,
   MutationFunction,
+  QueryClient,
   QueryFunction,
   QueryKey,
+  UndefinedInitialDataOptions,
   UseMutationOptions,
   UseMutationResult,
   UseQueryOptions,
@@ -94,7 +99,7 @@ export const getKanbanControllerListColumnsQueryKey = () => {
     }
 
 
-export const getKanbanControllerListColumnsQueryOptions = <TData = Awaited<ReturnType<typeof kanbanControllerListColumns>>, TError = unknown>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof kanbanControllerListColumns>>, TError, TData>, fetch?: RequestInit}
+export const getKanbanControllerListColumnsQueryOptions = <TData = Awaited<ReturnType<typeof kanbanControllerListColumns>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof kanbanControllerListColumns>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
@@ -109,7 +114,7 @@ const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof kanbanControllerListColumns>>, TError, TData> & { queryKey: QueryKey }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof kanbanControllerListColumns>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
 export type KanbanControllerListColumnsQueryResult = NonNullable<Awaited<ReturnType<typeof kanbanControllerListColumns>>>
@@ -117,13 +122,37 @@ export type KanbanControllerListColumnsQueryError = unknown
 
 
 export function useKanbanControllerListColumns<TData = Awaited<ReturnType<typeof kanbanControllerListColumns>>, TError = unknown>(
-  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof kanbanControllerListColumns>>, TError, TData>, fetch?: RequestInit}
-
- ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof kanbanControllerListColumns>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof kanbanControllerListColumns>>,
+          TError,
+          Awaited<ReturnType<typeof kanbanControllerListColumns>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useKanbanControllerListColumns<TData = Awaited<ReturnType<typeof kanbanControllerListColumns>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof kanbanControllerListColumns>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof kanbanControllerListColumns>>,
+          TError,
+          Awaited<ReturnType<typeof kanbanControllerListColumns>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useKanbanControllerListColumns<TData = Awaited<ReturnType<typeof kanbanControllerListColumns>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof kanbanControllerListColumns>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useKanbanControllerListColumns<TData = Awaited<ReturnType<typeof kanbanControllerListColumns>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof kanbanControllerListColumns>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getKanbanControllerListColumnsQueryOptions(options)
 
-  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -225,13 +254,13 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
     export const useKanbanControllerCreateColumn = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof kanbanControllerCreateColumn>>, TError,KanbanControllerCreateColumnMutationVariables, TContext>, fetch?: RequestInit}
- ): UseMutationResult<
+ , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof kanbanControllerCreateColumn>>,
         TError,
         KanbanControllerCreateColumnMutationVariables,
         TContext
       > => {
-      return useMutation(getKanbanControllerCreateColumnMutationOptions(options));
+      return useMutation(getKanbanControllerCreateColumnMutationOptions(options), queryClient);
     }
     export type kanbanControllerGetJobsKanbanResponse200 = {
   data: KanbanWithJobsOutputDTO[]
@@ -282,7 +311,7 @@ export const getKanbanControllerGetJobsKanbanQueryKey = () => {
     }
 
 
-export const getKanbanControllerGetJobsKanbanQueryOptions = <TData = Awaited<ReturnType<typeof kanbanControllerGetJobsKanban>>, TError = unknown>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof kanbanControllerGetJobsKanban>>, TError, TData>, fetch?: RequestInit}
+export const getKanbanControllerGetJobsKanbanQueryOptions = <TData = Awaited<ReturnType<typeof kanbanControllerGetJobsKanban>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof kanbanControllerGetJobsKanban>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
@@ -297,7 +326,7 @@ const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof kanbanControllerGetJobsKanban>>, TError, TData> & { queryKey: QueryKey }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof kanbanControllerGetJobsKanban>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
 export type KanbanControllerGetJobsKanbanQueryResult = NonNullable<Awaited<ReturnType<typeof kanbanControllerGetJobsKanban>>>
@@ -305,13 +334,37 @@ export type KanbanControllerGetJobsKanbanQueryError = unknown
 
 
 export function useKanbanControllerGetJobsKanban<TData = Awaited<ReturnType<typeof kanbanControllerGetJobsKanban>>, TError = unknown>(
-  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof kanbanControllerGetJobsKanban>>, TError, TData>, fetch?: RequestInit}
-
- ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof kanbanControllerGetJobsKanban>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof kanbanControllerGetJobsKanban>>,
+          TError,
+          Awaited<ReturnType<typeof kanbanControllerGetJobsKanban>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useKanbanControllerGetJobsKanban<TData = Awaited<ReturnType<typeof kanbanControllerGetJobsKanban>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof kanbanControllerGetJobsKanban>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof kanbanControllerGetJobsKanban>>,
+          TError,
+          Awaited<ReturnType<typeof kanbanControllerGetJobsKanban>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useKanbanControllerGetJobsKanban<TData = Awaited<ReturnType<typeof kanbanControllerGetJobsKanban>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof kanbanControllerGetJobsKanban>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useKanbanControllerGetJobsKanban<TData = Awaited<ReturnType<typeof kanbanControllerGetJobsKanban>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof kanbanControllerGetJobsKanban>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getKanbanControllerGetJobsKanbanQueryOptions(options)
 
-  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -414,13 +467,13 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
     export const useKanbanControllerUpdateColumn = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof kanbanControllerUpdateColumn>>, TError,KanbanControllerUpdateColumnMutationVariables, TContext>, fetch?: RequestInit}
- ): UseMutationResult<
+ , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof kanbanControllerUpdateColumn>>,
         TError,
         KanbanControllerUpdateColumnMutationVariables,
         TContext
       > => {
-      return useMutation(getKanbanControllerUpdateColumnMutationOptions(options));
+      return useMutation(getKanbanControllerUpdateColumnMutationOptions(options), queryClient);
     }
     export type kanbanControllerDeleteColumnResponse200 = {
   data: KanbanItemOutputDTO | null
@@ -500,11 +553,11 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
     export const useKanbanControllerDeleteColumn = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof kanbanControllerDeleteColumn>>, TError,KanbanControllerDeleteColumnMutationVariables, TContext>, fetch?: RequestInit}
- ): UseMutationResult<
+ , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof kanbanControllerDeleteColumn>>,
         TError,
         KanbanControllerDeleteColumnMutationVariables,
         TContext
       > => {
-      return useMutation(getKanbanControllerDeleteColumnMutationOptions(options));
+      return useMutation(getKanbanControllerDeleteColumnMutationOptions(options), queryClient);
     }

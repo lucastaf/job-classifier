@@ -14,6 +14,7 @@ export * from './jobItemOutputDTO.ts';
 export * from './jobKanbanDTO.ts';
 export * from './jobMetadataDTO.ts';
 export * from './jobMetadataSuggestedSkillsDTO.ts';
+export * from './jobsControllerListJobsParams.ts';
 export * from './jobSkillsDTO.ts';
 export * from './jobSkillsJobDTO.ts';
 export * from './jobSkillsSkillDTO.ts';

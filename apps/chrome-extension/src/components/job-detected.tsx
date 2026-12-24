@@ -1,13 +1,18 @@
 import type { extractedJobPayload } from "@/lib/job-extractor/job-extractor";
 import { Card, CardContent } from "./ui/card";
 import { Ban, Check, TriangleAlert } from "lucide-react";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Rating } from "./ui/rating";
 import { Button } from "./ui/button";
-import { jobsControllerCreateJob } from "@/api/generated";
+import {
+  jobsControllerCreateJob,
+  jobsControllerListJobs,
+  useJobsControllerListJobs,
+} from "@/api/generated";
 import { format } from "date-fns";
 import { Spinner } from "./ui/spinner";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
+import { CreateJob } from "@/lib/create-job";
 
 export function JobDetectionInfo(props: { data: extractedJobPayload | null }) {
   const { data } = props;
@@ -32,15 +37,25 @@ function JobDetectedComponent(props: { data: extractedJobPayload }) {
   const [rating, setRating] = useState(3);
   const [isLoading, setIsLoading] = useState(false);
   const [isCreated, setIsCreated] = useState(false);
+  const [jobId, setJobId] = useState<number | null>(null);
+
+  useEffect(() => {
+    jobsControllerListJobs({ jobLink: data.jobLink }).then((res) => {
+      if ((res.data?.length ?? 0) > 0) {
+        setIsCreated(true);
+        setJobId(res.data[0]?.id!);
+      }
+    });
+  }, []);
 
   const submit = useCallback(() => {
     setIsLoading(true);
-    jobsControllerCreateJob({
+    CreateJob({
       ...data,
       rating: rating,
-      applicationDate: format(new Date(), "yyyy-MM-dd'T'HH:mm"),
     })
-      .then(() => {
+      .then((res) => {
+        setJobId(res.data.id);
         setIsCreated(true);
       })
       .finally(() => {
@@ -64,9 +79,11 @@ function JobDetectedComponent(props: { data: extractedJobPayload }) {
               <TooltipTrigger
                 render={<span tabIndex={0} className="inline-flex" />}
               >
-                <Button variant="outline" size="sm" disabled={isLoading || isCreated}>
-                  Submit <TriangleAlert />
-                </Button>
+                <a href={`${import.meta.env.VITE_FRONTEND_URL}/jobs/${jobId}`}>
+                  <Button variant="outline" size="sm" disabled={!jobId}>
+                    Submit <TriangleAlert />
+                  </Button>
+                </a>
               </TooltipTrigger>
               <TooltipContent>
                 <p>Job Already Created</p>

@@ -10,9 +10,14 @@ import {
   useQuery
 } from '@tanstack/react-query';
 import type {
+  DataTag,
+  DefinedInitialDataOptions,
+  DefinedUseQueryResult,
   MutationFunction,
+  QueryClient,
   QueryFunction,
   QueryKey,
+  UndefinedInitialDataOptions,
   UseMutationOptions,
   UseMutationResult,
   UseQueryOptions,
@@ -25,6 +30,7 @@ import type {
   JobItemByIdDTO,
   JobItemOutputDTO,
   JobUpdateInputDTO,
+  JobsControllerListJobsParams,
   JobsListItemDTO
 } from '../models';
 
@@ -59,17 +65,24 @@ export type jobsControllerListJobsResponseSuccess = (jobsControllerListJobsRespo
 
 export type jobsControllerListJobsResponse = (jobsControllerListJobsResponseSuccess)
 
-export const getJobsControllerListJobsUrl = () => {
+export const getJobsControllerListJobsUrl = (params?: JobsControllerListJobsParams,) => {
+  const normalizedParams = new URLSearchParams();
 
+  Object.entries(params || {}).forEach(([key, value]) => {
 
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
 
+  const stringifiedParams = normalizedParams.toString();
 
-  return `${import.meta.env.VITE_API_URL}/jobs`
+  return stringifiedParams.length > 0 ? `${import.meta.env.VITE_API_URL}/jobs?${stringifiedParams}` : `${import.meta.env.VITE_API_URL}/jobs`
 }
 
-export const jobsControllerListJobs = async ( options?: RequestInit): Promise<jobsControllerListJobsResponse> => {
+export const jobsControllerListJobs = async (params?: JobsControllerListJobsParams, options?: RequestInit): Promise<jobsControllerListJobsResponse> => {
 
-  const res = await fetch(getJobsControllerListJobsUrl(),
+  const res = await fetch(getJobsControllerListJobsUrl(params),
   {
     ...options,
     method: 'GET'
@@ -89,29 +102,29 @@ export const jobsControllerListJobs = async ( options?: RequestInit): Promise<jo
 
 
 
-export const getJobsControllerListJobsQueryKey = () => {
+export const getJobsControllerListJobsQueryKey = (params?: JobsControllerListJobsParams,) => {
     return [
-    `${import.meta.env.VITE_API_URL}/jobs`
+    `${import.meta.env.VITE_API_URL}/jobs`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getJobsControllerListJobsQueryOptions = <TData = Awaited<ReturnType<typeof jobsControllerListJobs>>, TError = unknown>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof jobsControllerListJobs>>, TError, TData>, fetch?: RequestInit}
+export const getJobsControllerListJobsQueryOptions = <TData = Awaited<ReturnType<typeof jobsControllerListJobs>>, TError = unknown>(params?: JobsControllerListJobsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof jobsControllerListJobs>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getJobsControllerListJobsQueryKey();
+  const queryKey =  queryOptions?.queryKey ?? getJobsControllerListJobsQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof jobsControllerListJobs>>> = ({ signal }) => jobsControllerListJobs({ signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof jobsControllerListJobs>>> = ({ signal }) => jobsControllerListJobs(params, { signal, ...fetchOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof jobsControllerListJobs>>, TError, TData> & { queryKey: QueryKey }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof jobsControllerListJobs>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
 export type JobsControllerListJobsQueryResult = NonNullable<Awaited<ReturnType<typeof jobsControllerListJobs>>>
@@ -119,13 +132,37 @@ export type JobsControllerListJobsQueryError = unknown
 
 
 export function useJobsControllerListJobs<TData = Awaited<ReturnType<typeof jobsControllerListJobs>>, TError = unknown>(
-  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof jobsControllerListJobs>>, TError, TData>, fetch?: RequestInit}
+ params: undefined |  JobsControllerListJobsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof jobsControllerListJobs>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof jobsControllerListJobs>>,
+          TError,
+          Awaited<ReturnType<typeof jobsControllerListJobs>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useJobsControllerListJobs<TData = Awaited<ReturnType<typeof jobsControllerListJobs>>, TError = unknown>(
+ params?: JobsControllerListJobsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof jobsControllerListJobs>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof jobsControllerListJobs>>,
+          TError,
+          Awaited<ReturnType<typeof jobsControllerListJobs>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useJobsControllerListJobs<TData = Awaited<ReturnType<typeof jobsControllerListJobs>>, TError = unknown>(
+ params?: JobsControllerListJobsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof jobsControllerListJobs>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useJobsControllerListJobs<TData = Awaited<ReturnType<typeof jobsControllerListJobs>>, TError = unknown>(
+ params?: JobsControllerListJobsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof jobsControllerListJobs>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
- ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getJobsControllerListJobsQueryOptions(params,options)
 
-  const queryOptions = getJobsControllerListJobsQueryOptions(options)
-
-  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -227,13 +264,13 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
     export const useJobsControllerCreateJob = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof jobsControllerCreateJob>>, TError,JobsControllerCreateJobMutationVariables, TContext>, fetch?: RequestInit}
- ): UseMutationResult<
+ , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof jobsControllerCreateJob>>,
         TError,
         JobsControllerCreateJobMutationVariables,
         TContext
       > => {
-      return useMutation(getJobsControllerCreateJobMutationOptions(options));
+      return useMutation(getJobsControllerCreateJobMutationOptions(options), queryClient);
     }
     export type jobsControllerGetJobsByIDResponse200 = {
   data: JobItemByIdDTO
@@ -284,7 +321,7 @@ export const getJobsControllerGetJobsByIDQueryKey = (jobId: number,) => {
     }
 
 
-export const getJobsControllerGetJobsByIDQueryOptions = <TData = Awaited<ReturnType<typeof jobsControllerGetJobsByID>>, TError = unknown>(jobId: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof jobsControllerGetJobsByID>>, TError, TData>, fetch?: RequestInit}
+export const getJobsControllerGetJobsByIDQueryOptions = <TData = Awaited<ReturnType<typeof jobsControllerGetJobsByID>>, TError = unknown>(jobId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof jobsControllerGetJobsByID>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
@@ -299,7 +336,7 @@ const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, enabled: jobId !== null && jobId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof jobsControllerGetJobsByID>>, TError, TData> & { queryKey: QueryKey }
+   return  { queryKey, queryFn, enabled: jobId !== null && jobId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof jobsControllerGetJobsByID>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
 export type JobsControllerGetJobsByIDQueryResult = NonNullable<Awaited<ReturnType<typeof jobsControllerGetJobsByID>>>
@@ -307,13 +344,37 @@ export type JobsControllerGetJobsByIDQueryError = unknown
 
 
 export function useJobsControllerGetJobsByID<TData = Awaited<ReturnType<typeof jobsControllerGetJobsByID>>, TError = unknown>(
- jobId: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof jobsControllerGetJobsByID>>, TError, TData>, fetch?: RequestInit}
-
- ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+ jobId: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof jobsControllerGetJobsByID>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof jobsControllerGetJobsByID>>,
+          TError,
+          Awaited<ReturnType<typeof jobsControllerGetJobsByID>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useJobsControllerGetJobsByID<TData = Awaited<ReturnType<typeof jobsControllerGetJobsByID>>, TError = unknown>(
+ jobId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof jobsControllerGetJobsByID>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof jobsControllerGetJobsByID>>,
+          TError,
+          Awaited<ReturnType<typeof jobsControllerGetJobsByID>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useJobsControllerGetJobsByID<TData = Awaited<ReturnType<typeof jobsControllerGetJobsByID>>, TError = unknown>(
+ jobId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof jobsControllerGetJobsByID>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useJobsControllerGetJobsByID<TData = Awaited<ReturnType<typeof jobsControllerGetJobsByID>>, TError = unknown>(
+ jobId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof jobsControllerGetJobsByID>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getJobsControllerGetJobsByIDQueryOptions(jobId,options)
 
-  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -416,13 +477,13 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
     export const useJobsControllerUpdateJob = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof jobsControllerUpdateJob>>, TError,JobsControllerUpdateJobMutationVariables, TContext>, fetch?: RequestInit}
- ): UseMutationResult<
+ , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof jobsControllerUpdateJob>>,
         TError,
         JobsControllerUpdateJobMutationVariables,
         TContext
       > => {
-      return useMutation(getJobsControllerUpdateJobMutationOptions(options));
+      return useMutation(getJobsControllerUpdateJobMutationOptions(options), queryClient);
     }
     export type jobsControllerDeleteJobResponse200 = {
   data: JobItemOutputDTO | null
@@ -502,13 +563,13 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
     export const useJobsControllerDeleteJob = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof jobsControllerDeleteJob>>, TError,JobsControllerDeleteJobMutationVariables, TContext>, fetch?: RequestInit}
- ): UseMutationResult<
+ , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof jobsControllerDeleteJob>>,
         TError,
         JobsControllerDeleteJobMutationVariables,
         TContext
       > => {
-      return useMutation(getJobsControllerDeleteJobMutationOptions(options));
+      return useMutation(getJobsControllerDeleteJobMutationOptions(options), queryClient);
     }
     export type jobsControllerReRunAiClassificationResponse201 = {
   data: void
@@ -588,13 +649,13 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
     export const useJobsControllerReRunAiClassification = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof jobsControllerReRunAiClassification>>, TError,JobsControllerReRunAiClassificationMutationVariables, TContext>, fetch?: RequestInit}
- ): UseMutationResult<
+ , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof jobsControllerReRunAiClassification>>,
         TError,
         JobsControllerReRunAiClassificationMutationVariables,
         TContext
       > => {
-      return useMutation(getJobsControllerReRunAiClassificationMutationOptions(options));
+      return useMutation(getJobsControllerReRunAiClassificationMutationOptions(options), queryClient);
     }
     export type jobsControllerAttachSkillResponse200 = {
   data: void
@@ -689,11 +750,11 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
     export const useJobsControllerAttachSkill = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof jobsControllerAttachSkill>>, TError,JobsControllerAttachSkillMutationVariables, TContext>, fetch?: RequestInit}
- ): UseMutationResult<
+ , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof jobsControllerAttachSkill>>,
         TError,
         JobsControllerAttachSkillMutationVariables,
         TContext
       > => {
-      return useMutation(getJobsControllerAttachSkillMutationOptions(options));
+      return useMutation(getJobsControllerAttachSkillMutationOptions(options), queryClient);
     }

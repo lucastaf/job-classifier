@@ -10,9 +10,14 @@ import {
   useQuery
 } from '@tanstack/react-query';
 import type {
+  DataTag,
+  DefinedInitialDataOptions,
+  DefinedUseQueryResult,
   MutationFunction,
+  QueryClient,
   QueryFunction,
   QueryKey,
+  UndefinedInitialDataOptions,
   UseMutationOptions,
   UseMutationResult,
   UseQueryOptions,
@@ -95,7 +100,7 @@ export const getSkillsControllerListSkillsQueryKey = () => {
     }
 
 
-export const getSkillsControllerListSkillsQueryOptions = <TData = Awaited<ReturnType<typeof skillsControllerListSkills>>, TError = unknown>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof skillsControllerListSkills>>, TError, TData>, fetch?: RequestInit}
+export const getSkillsControllerListSkillsQueryOptions = <TData = Awaited<ReturnType<typeof skillsControllerListSkills>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof skillsControllerListSkills>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
@@ -110,7 +115,7 @@ const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof skillsControllerListSkills>>, TError, TData> & { queryKey: QueryKey }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof skillsControllerListSkills>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
 export type SkillsControllerListSkillsQueryResult = NonNullable<Awaited<ReturnType<typeof skillsControllerListSkills>>>
@@ -118,13 +123,37 @@ export type SkillsControllerListSkillsQueryError = unknown
 
 
 export function useSkillsControllerListSkills<TData = Awaited<ReturnType<typeof skillsControllerListSkills>>, TError = unknown>(
-  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof skillsControllerListSkills>>, TError, TData>, fetch?: RequestInit}
-
- ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof skillsControllerListSkills>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof skillsControllerListSkills>>,
+          TError,
+          Awaited<ReturnType<typeof skillsControllerListSkills>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useSkillsControllerListSkills<TData = Awaited<ReturnType<typeof skillsControllerListSkills>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof skillsControllerListSkills>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof skillsControllerListSkills>>,
+          TError,
+          Awaited<ReturnType<typeof skillsControllerListSkills>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useSkillsControllerListSkills<TData = Awaited<ReturnType<typeof skillsControllerListSkills>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof skillsControllerListSkills>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useSkillsControllerListSkills<TData = Awaited<ReturnType<typeof skillsControllerListSkills>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof skillsControllerListSkills>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getSkillsControllerListSkillsQueryOptions(options)
 
-  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -226,13 +255,13 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
     export const useSkillsControllerCreateSkill = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof skillsControllerCreateSkill>>, TError,SkillsControllerCreateSkillMutationVariables, TContext>, fetch?: RequestInit}
- ): UseMutationResult<
+ , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof skillsControllerCreateSkill>>,
         TError,
         SkillsControllerCreateSkillMutationVariables,
         TContext
       > => {
-      return useMutation(getSkillsControllerCreateSkillMutationOptions(options));
+      return useMutation(getSkillsControllerCreateSkillMutationOptions(options), queryClient);
     }
     export type skillsControllerGetSkillByIdResponse200 = {
   data: SkillItemByIDOutputDTO
@@ -283,7 +312,7 @@ export const getSkillsControllerGetSkillByIdQueryKey = (skillId: number,) => {
     }
 
 
-export const getSkillsControllerGetSkillByIdQueryOptions = <TData = Awaited<ReturnType<typeof skillsControllerGetSkillById>>, TError = unknown>(skillId: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof skillsControllerGetSkillById>>, TError, TData>, fetch?: RequestInit}
+export const getSkillsControllerGetSkillByIdQueryOptions = <TData = Awaited<ReturnType<typeof skillsControllerGetSkillById>>, TError = unknown>(skillId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof skillsControllerGetSkillById>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
@@ -298,7 +327,7 @@ const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, enabled: skillId !== null && skillId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof skillsControllerGetSkillById>>, TError, TData> & { queryKey: QueryKey }
+   return  { queryKey, queryFn, enabled: skillId !== null && skillId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof skillsControllerGetSkillById>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
 export type SkillsControllerGetSkillByIdQueryResult = NonNullable<Awaited<ReturnType<typeof skillsControllerGetSkillById>>>
@@ -306,13 +335,37 @@ export type SkillsControllerGetSkillByIdQueryError = unknown
 
 
 export function useSkillsControllerGetSkillById<TData = Awaited<ReturnType<typeof skillsControllerGetSkillById>>, TError = unknown>(
- skillId: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof skillsControllerGetSkillById>>, TError, TData>, fetch?: RequestInit}
-
- ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+ skillId: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof skillsControllerGetSkillById>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof skillsControllerGetSkillById>>,
+          TError,
+          Awaited<ReturnType<typeof skillsControllerGetSkillById>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useSkillsControllerGetSkillById<TData = Awaited<ReturnType<typeof skillsControllerGetSkillById>>, TError = unknown>(
+ skillId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof skillsControllerGetSkillById>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof skillsControllerGetSkillById>>,
+          TError,
+          Awaited<ReturnType<typeof skillsControllerGetSkillById>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useSkillsControllerGetSkillById<TData = Awaited<ReturnType<typeof skillsControllerGetSkillById>>, TError = unknown>(
+ skillId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof skillsControllerGetSkillById>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useSkillsControllerGetSkillById<TData = Awaited<ReturnType<typeof skillsControllerGetSkillById>>, TError = unknown>(
+ skillId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof skillsControllerGetSkillById>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getSkillsControllerGetSkillByIdQueryOptions(skillId,options)
 
-  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -415,13 +468,13 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
     export const useSkillsControllerUpdateSkill = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof skillsControllerUpdateSkill>>, TError,SkillsControllerUpdateSkillMutationVariables, TContext>, fetch?: RequestInit}
- ): UseMutationResult<
+ , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof skillsControllerUpdateSkill>>,
         TError,
         SkillsControllerUpdateSkillMutationVariables,
         TContext
       > => {
-      return useMutation(getSkillsControllerUpdateSkillMutationOptions(options));
+      return useMutation(getSkillsControllerUpdateSkillMutationOptions(options), queryClient);
     }
     export type skillsControllerDeleteSkillResponse200 = {
   data: SkillDeleteOutputDTO
@@ -501,11 +554,11 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
 
     export const useSkillsControllerDeleteSkill = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof skillsControllerDeleteSkill>>, TError,SkillsControllerDeleteSkillMutationVariables, TContext>, fetch?: RequestInit}
- ): UseMutationResult<
+ , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof skillsControllerDeleteSkill>>,
         TError,
         SkillsControllerDeleteSkillMutationVariables,
         TContext
       > => {
-      return useMutation(getSkillsControllerDeleteSkillMutationOptions(options));
+      return useMutation(getSkillsControllerDeleteSkillMutationOptions(options), queryClient);
     }
