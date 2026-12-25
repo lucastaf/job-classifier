@@ -79,11 +79,19 @@ function JobDetectedComponent(props: { data: extractedJobPayload }) {
               <TooltipTrigger
                 render={<span tabIndex={0} className="inline-flex" />}
               >
-                <a href={`${import.meta.env.VITE_FRONTEND_URL}/jobs/${jobId}`}>
-                  <Button variant="outline" size="sm" disabled={!jobId}>
-                    Submit <TriangleAlert />
-                  </Button>
-                </a>
+                <Button
+                  onClick={() => {
+                    window.open(
+                      `${import.meta.env.VITE_FRONTEND_URL}/jobs/${jobId}`,
+                      "_blank",
+                    );
+                  }}
+                  variant="outline"
+                  size="sm"
+                  disabled={!jobId}
+                >
+                  Submit <TriangleAlert />
+                </Button>
               </TooltipTrigger>
               <TooltipContent>
                 <p>Job Already Created</p>

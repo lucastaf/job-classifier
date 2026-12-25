@@ -17,6 +17,7 @@ export default function CreateJobForm() {
     getValues,
     setValue,
     subscribe,
+    reset,
     formState: { isLoading },
   } = useForm<createJobSchemaType>({
     defaultValues: async () => {
@@ -49,7 +50,10 @@ export default function CreateJobForm() {
   }, [subscribe, isLoading]);
 
   const onSubmit = useCallback((data: createJobSchemaType) => {
-    CreateJob(data);
+    CreateJob(data).then(() => {
+      reset(newJobFormStorage.fallback);
+      newJobFormStorage.setValue(newJobFormStorage.fallback)
+    });
   }, []);
 
   return (

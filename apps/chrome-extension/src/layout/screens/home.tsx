@@ -31,7 +31,7 @@ function Home() {
           Panel
           <ExternalLink />
         </Button>
-        <Button size="sm" onClick={() => push("NEW JOB", {})}>
+        <Button size="sm" onClick={() => push("JOBS HISTORY", {})}>
           History
           <RotateCcwClock />
         </Button>
