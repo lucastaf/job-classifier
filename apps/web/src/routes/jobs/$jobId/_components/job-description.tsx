@@ -29,7 +29,7 @@ export default function JobDescription(props: {
                 </Button>
               </div>
             </CardTitle>
-            {description}
+            <div dangerouslySetInnerHTML={{ __html: description ?? "" }}></div>
           </div>
           <div className="mt-2">Applied at: {formatedDate}</div>
         </div>

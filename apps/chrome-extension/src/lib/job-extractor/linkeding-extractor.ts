@@ -1,6 +1,5 @@
 import { xpathFirst } from "@/utils/xpath-finder";
 import type { extractedJobPayload, JobExtractor } from "./job-extractor";
-import { WaitElement } from "../wait-element/wait-element";
 import { WaitFirstElement } from "../wait-element/wait-first-element";
 
 export class LinkedinExtractor implements JobExtractor {
@@ -11,7 +10,7 @@ export class LinkedinExtractor implements JobExtractor {
         title2: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[1]/div/div[2]/div/div[1]/div[2]/div/p/a[1]',
         companyName: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[1]/div/div[2]/div/div[1]/div[1]/div/a/div/p/span',
         description: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[3]/div[3]/div/div/div[3]/span',
-        description2: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[3]/div[3]/div/div/p/span'
+        description2: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[3]/div[3]/div/div/p/span',
     }
 
     matchURL = "*://*.linkedin.com/*";
@@ -37,22 +36,28 @@ export class LinkedinExtractor implements JobExtractor {
 
 
         const companyName = xpathFirst(this.xpathSelectors.companyName)
-        const description = await WaitFirstElement([
+        const descriptionSelectors = [
             this.xpathSelectors.description,
             this.xpathSelectors.description2
-        ])
+        ];
+        let description = await WaitFirstElement(descriptionSelectors);
+
+        const button = description.find("button").first().get(0);
+        button?.click();
+
+        const cleanDescription = description.clone();
+        cleanDescription.find("button").remove();
 
         const jobLink = title.attr("href")!;
         const jobTitle = title.text().trim();
 
         const jobData = {
-            description: description.text(),
+            description: cleanDescription.html(),
             companyName: companyName.text(),
             jobLink,
             title: jobTitle
         }
 
-        console.log("Job Data created", jobData)
         this.onJobFindCallBack(jobData);
     }
 
