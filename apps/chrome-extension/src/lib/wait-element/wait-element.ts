@@ -17,16 +17,17 @@ export function WaitElement(path: string, signal?: AbortSignal, root?: Element |
         const observer = new MutationObserver(() => {
             const element = xpathFirst(path, root);
             if (element.get()[0]) {
-                observer.disconnect()
+                observer.disconnect();
+                signal?.removeEventListener("abort", onAbort);
                 resolve(element);
             }
         })
 
-        signal?.addEventListener("abort", () => {
+        const onAbort = () => {
             observer.disconnect();
-
             reject(new DOMException("Aborted", "AbortError"));
-        }, { once: true })
+        };
+        signal?.addEventListener("abort", onAbort, { once: true });
 
         observer.observe(document.body, {
             childList: true,

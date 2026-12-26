@@ -4,6 +4,7 @@ import { WaitFirstElement } from "../wait-element/wait-first-element";
 
 export class LinkedinExtractor implements JobExtractor {
     private onJobFindCallBack: ((data: extractedJobPayload) => void) | undefined = undefined;
+    private currentAbortController?: AbortController;
 
     private xpathSelectors = {
         title: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[1]/div/div[2]/div/div[1]/div[2]/p/a',
@@ -26,39 +27,50 @@ export class LinkedinExtractor implements JobExtractor {
     };
 
     private async sideMenuJobSelected() {
+        this.currentAbortController?.abort();
         if (!this.onJobFindCallBack) return;
 
-        console.log("Waiting element")
-        const title = await WaitFirstElement([
-            this.xpathSelectors.title,
-            this.xpathSelectors.title2
-        ]);
+        const selection = new AbortController();
+        this.currentAbortController = selection;
+        const { signal } = selection;
 
+        try {
+            const description = await WaitFirstElement([
+                this.xpathSelectors.description,
+                this.xpathSelectors.description2
+            ], undefined, signal);
+            if (signal.aborted) return;
 
-        const companyName = xpathFirst(this.xpathSelectors.companyName)
-        const descriptionSelectors = [
-            this.xpathSelectors.description,
-            this.xpathSelectors.description2
-        ];
-        let description = await WaitFirstElement(descriptionSelectors);
+            const button = description.find("button").first().get(0);
+            button?.click();
 
-        const button = description.find("button").first().get(0);
-        button?.click();
+            const cleanDescription = description.clone();
+            cleanDescription.find("button").remove();
 
-        const cleanDescription = description.clone();
-        cleanDescription.find("button").remove();
+            const title = await WaitFirstElement([
+                this.xpathSelectors.title,
+                this.xpathSelectors.title2
+            ], undefined, signal);
+            if (signal.aborted) return;
 
-        const jobLink = title.attr("href")!;
-        const jobTitle = title.text().trim();
+            const companyName = xpathFirst(this.xpathSelectors.companyName);
+            const jobLink = title.attr("href")!;
+            const jobTitle = title.text().trim();
 
-        const jobData = {
-            description: cleanDescription.html(),
-            companyName: companyName.text(),
-            jobLink,
-            title: jobTitle
+            const jobData = {
+                description: cleanDescription.html(),
+                companyName: companyName.text(),
+                jobLink,
+                title: jobTitle
+            };
+
+            if (signal.aborted) return;
+            this.onJobFindCallBack(jobData);
+        } catch (error) {
+            if (!signal.aborted) console.error("Failed to extract LinkedIn job", error);
+        } finally {
+            if (this.currentAbortController === selection) this.currentAbortController = undefined;
         }
-
-        this.onJobFindCallBack(jobData);
     }
 
     onJobFind(callback: (data: extractedJobPayload) => void) {
