@@ -29,7 +29,7 @@ export function WaitElement(path: string, signal?: AbortSignal, root?: Element |
         };
         signal?.addEventListener("abort", onAbort, { once: true });
 
-        observer.observe(document.body, {
+        observer.observe(root ?? document.body, {
             childList: true,
             subtree: true,
         })

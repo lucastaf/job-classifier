@@ -1,10 +1,11 @@
 import { xpathFirst } from "@/utils/xpath-finder";
-import type { extractedJobPayload, JobExtractor } from "./job-extractor";
 import { WaitFirstElement } from "../wait-element/wait-first-element";
+import type { extractedJobPayload, JobExtractor } from "./job-extractor";
 
 export class LinkedinExtractor implements JobExtractor {
     private onJobFindCallBack: ((data: extractedJobPayload) => void) | undefined = undefined;
     private currentAbortController?: AbortController;
+    private lastJobLink?: string;
 
     private xpathSelectors = {
         title: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[1]/div/div[2]/div/div[1]/div[2]/p/a',
@@ -12,6 +13,7 @@ export class LinkedinExtractor implements JobExtractor {
         companyName: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[1]/div/div[2]/div/div[1]/div[1]/div/a/div/p/span',
         description: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[3]/div[3]/div/div/div[3]/span',
         description2: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[3]/div[3]/div/div/p/span',
+        container: '//*[@id="workspace"]/div/div[2]/div/div[2]'
     }
 
     matchURL = "*://*.linkedin.com/*";
@@ -26,15 +28,50 @@ export class LinkedinExtractor implements JobExtractor {
         })
     };
 
+    private WaitTitleUpdate(signal: AbortSignal) {
+        return new Promise<JQuery<HTMLElement>>(async (resolve, reject) => {
+            signal.addEventListener("abort", () => {
+                observer.disconnect();
+                reject(reject(new DOMException("Aborted", "AbortError")))
+            }, { once: true })
+
+            const observer = new MutationObserver(async () => {
+                const title = await WaitFirstElement([
+                    this.xpathSelectors.title,
+                    this.xpathSelectors.title2
+                ], undefined, signal);
+
+                const jobLink = title.attr("href")!
+                if (jobLink == this.lastJobLink) return;
+
+                console.log("link updated", title.text())
+                observer.disconnect();
+                this.lastJobLink = jobLink
+                resolve(title)
+            })
+
+            const container = xpathFirst(this.xpathSelectors.container).get(0)!
+            observer.observe(container, {
+                childList: true,
+                subtree: true
+            })
+        })
+    }
+
     private async sideMenuJobSelected() {
         this.currentAbortController?.abort();
+        const abortController = new AbortController();
+        this.currentAbortController = abortController;
         if (!this.onJobFindCallBack) return;
-
-        const selection = new AbortController();
-        this.currentAbortController = selection;
-        const { signal } = selection;
+        const { signal } = abortController;
 
         try {
+            const title = await this.WaitTitleUpdate(signal);
+
+            if (signal.aborted) return;
+
+            const companyName = xpathFirst(this.xpathSelectors.companyName);
+
             const description = await WaitFirstElement([
                 this.xpathSelectors.description,
                 this.xpathSelectors.description2
@@ -47,13 +84,7 @@ export class LinkedinExtractor implements JobExtractor {
             const cleanDescription = description.clone();
             cleanDescription.find("button").remove();
 
-            const title = await WaitFirstElement([
-                this.xpathSelectors.title,
-                this.xpathSelectors.title2
-            ], undefined, signal);
-            if (signal.aborted) return;
 
-            const companyName = xpathFirst(this.xpathSelectors.companyName);
             const jobLink = title.attr("href")!;
             const jobTitle = title.text().trim();
 
@@ -69,7 +100,7 @@ export class LinkedinExtractor implements JobExtractor {
         } catch (error) {
             if (!signal.aborted) console.error("Failed to extract LinkedIn job", error);
         } finally {
-            if (this.currentAbortController === selection) this.currentAbortController = undefined;
+            if (this.currentAbortController === abortController) this.currentAbortController = undefined;
         }
     }
 
