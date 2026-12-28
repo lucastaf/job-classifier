@@ -1,6 +1,7 @@
 import { xpathFirst } from "@/utils/xpath-finder";
 import { WaitFirstElement } from "../wait-element/wait-first-element";
 import type { extractedJobPayload, JobExtractor } from "./job-extractor";
+import { WaitElement } from "../wait-element/wait-element";
 
 export class LinkedinExtractor implements JobExtractor {
     private onJobFindCallBack: ((data: extractedJobPayload) => void) | undefined = undefined;
@@ -13,7 +14,10 @@ export class LinkedinExtractor implements JobExtractor {
         companyName: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[1]/div/div[2]/div/div[1]/div[1]/div/a/div/p/span',
         description: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[3]/div[3]/div/div/div[3]/span',
         description2: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[3]/div[3]/div/div/p/span',
-        container: '//*[@id="workspace"]/div/div[2]/div/div[2]'
+        description3: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[2]/div[3]/div/div/div[3]/span',
+        description4: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[2]/div[3]/div/div/p/span',
+        container: '//*[@id="workspace"]/div/div[2]/div/div[2]',
+        scrollableContent: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div'
     }
 
     matchURL = "*://*.linkedin.com/*";
@@ -67,14 +71,14 @@ export class LinkedinExtractor implements JobExtractor {
 
         try {
             const title = await this.WaitTitleUpdate(signal);
-
-            if (signal.aborted) return;
-
             const companyName = xpathFirst(this.xpathSelectors.companyName);
+            if (signal.aborted) return;
 
             const description = await WaitFirstElement([
                 this.xpathSelectors.description,
-                this.xpathSelectors.description2
+                this.xpathSelectors.description2,
+                this.xpathSelectors.description3,
+                this.xpathSelectors.description4
             ], undefined, signal);
             if (signal.aborted) return;
 
@@ -83,6 +87,12 @@ export class LinkedinExtractor implements JobExtractor {
 
             const cleanDescription = description.clone();
             cleanDescription.find("button").remove();
+
+            //Scroll back to top
+            const scrollableContent = xpathFirst(this.xpathSelectors.scrollableContent);
+            scrollableContent.animate({
+                scrollTop: 0
+            }, 25)
 
 
             const jobLink = title.attr("href")!;
