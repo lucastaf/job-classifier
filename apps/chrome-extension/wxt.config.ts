@@ -9,7 +9,21 @@ if (existsSync('.env')) process.loadEnvFile('.env');
 // See https://wxt.dev/api/reference/wxt/interfaces/inlineconfig.html
 export default defineConfig({
   vite: () => ({
-    plugins: [tailwindcss()],
+    plugins: [
+      tailwindcss(),
+      {
+        name: 'initialize-wxt-importer-css',
+        async configResolved(config) {
+          // WXT creates a runnable Vite environment directly for entrypoint imports.
+          // That path does not start the normal server's build hooks.
+          if (!config.environments.inline) return;
+          const css = config.plugins.find((plugin) => plugin.name === 'vite:css');
+          const start = css?.buildStart;
+          if (typeof start === 'function') await Reflect.apply(start, undefined, []);
+          else if (start) await Reflect.apply(start.handler, undefined, []);
+        },
+      },
+    ],
   }),
   modules: ['@wxt-dev/module-react'],
   entrypointsDir: "./entrypoints",

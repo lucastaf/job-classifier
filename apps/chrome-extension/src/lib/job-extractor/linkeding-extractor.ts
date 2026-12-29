@@ -3,6 +3,7 @@ import { WaitFirstElement } from "../wait-element/wait-first-element";
 import type { extractedJobPayload, JobExtractor } from "./job-extractor";
 import { WaitElement } from "../wait-element/wait-element";
 import { $ } from "jquery";
+import { SubmitButton } from "./components/submit-button";
 
 export class LinkedinExtractor implements JobExtractor {
     private onJobFindCallBack: ((data: extractedJobPayload) => void) | undefined = undefined;
@@ -19,7 +20,8 @@ export class LinkedinExtractor implements JobExtractor {
         description3: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[2]/div[3]/div/div/div[3]/span',
         description4: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[2]/div[3]/div/div/p/span',
         container: '//*[@id="workspace"]/div/div[2]/div/div[2]',
-        scrollableContent: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div'
+        scrollableContent: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div',
+        applyButton: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[1]/div/div[2]/div/div[3]/div/div/div'
     }
 
     matchURL = "*://*.linkedin.com/*";
@@ -128,6 +130,9 @@ export class LinkedinExtractor implements JobExtractor {
             };
 
             if (signal.aborted) return;
+            
+            const applyButton = xpathFirst(this.xpathSelectors.applyButton)
+            applyButton.append(SubmitButton(jobData))
             this.onJobFindCallBack(jobData);
         } catch (error) {
             if (!signal.aborted) console.error("Failed to extract LinkedIn job", error);
