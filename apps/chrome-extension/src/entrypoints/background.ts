@@ -1,22 +1,29 @@
+import { jobsControllerListJobs } from "@/api/generated";
+import type { browserMessageType } from "@/lib/browser-communication/browser-communication";
 import { CreateJob } from "@/lib/create-job";
 
 export default defineBackground(() => {
   console.log('Hello background!', { id: browser.runtime.id });
-  browser.runtime.onMessage.addListener((message) => {
+  browser.runtime.onMessage.addListener((message: browserMessageType) => {
     console.log("MESSAGE RECEIVED", message)
-    if (message.type == 'JOB_DETECTED' && message.job) {
-      storage.setItem('session:detectedJob', message.job);
-      console.log("BACKGROUND - JOB DETECTED")
-      return;
-    }
-    if (message.type == 'JOB_DESELECT') {
-      storage.removeItem('session:detectedJob')
-      console.log("BACKGROUND - JOB DESELECTED")
-      return;
-    }
-    if (message.type == "JOB_SUBMIT" && message.job) {
-      CreateJob(message.job)
-      console.log("BACKGROUND - JOB SUBMITED")
+    switch (message.type) {
+      case "JOB_DETECTED":
+        console.log("BACKGROUND - JOB DETECTED")
+        storage.setItem('session:detectedJob', message.job);
+        return { success: true }
+      case "JOB_DESELECT":
+        console.log("BACKGROUND - JOB DESELECTED")
+        storage.removeItem('session:detectedJob')
+        return { success: true }
+      case "JOB_SUBMIT":
+        console.log("BACKGROUND - JOB SUBMITED")
+        return CreateJob(message.job).then(res => res.data)
+      case "JOB_GET_CREATED":
+        console.log("BACKGROUND - JOB GET CREATED")
+        return jobsControllerListJobs({ jobLink: message.jobLink }).then(res => {
+          console.log(res)
+          return res.data[0];
+        })
     }
   })
 });

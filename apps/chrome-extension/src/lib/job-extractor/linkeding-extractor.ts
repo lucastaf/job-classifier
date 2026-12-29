@@ -120,12 +120,14 @@ export class LinkedinExtractor implements JobExtractor {
 
 
             const jobLink = title.attr("href")!;
+            const url = new URL(jobLink)
+            const cleanURL = url.origin + url.pathname;
             const jobTitle = title.text().trim();
 
             const jobData = {
                 description: cleanDescription.html(),
                 companyName: companyName.text(),
-                jobLink,
+                jobLink: cleanURL,
                 title: jobTitle
             };
 
