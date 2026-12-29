@@ -17,7 +17,11 @@ export default defineContentScript({
     extractor.onJobFind(data => {
       browser.runtime.sendMessage({ type: 'JOB_DETECTED', job: data });
       console.log("Job founded:", data);
+    })
 
+    extractor.onJobDeselect(() => {
+      browser.runtime.sendMessage({ type: "JOB_DESELECT" })
+      console.log("Job deselected")
     })
 
   },

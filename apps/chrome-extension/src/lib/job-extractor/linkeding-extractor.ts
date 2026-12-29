@@ -6,6 +6,7 @@ import { $ } from "jquery";
 
 export class LinkedinExtractor implements JobExtractor {
     private onJobFindCallBack: ((data: extractedJobPayload) => void) | undefined = undefined;
+    private onJobDeselectCallBack: (() => void) | undefined = undefined;
     private currentAbortController?: AbortController;
     private lastJobLink?: string;
 
@@ -26,6 +27,7 @@ export class LinkedinExtractor implements JobExtractor {
         console.log("Linkedin extract initialized");
 
         navigation.addEventListener("currententrychange", () => {
+            this.onJobDeselectCallBack?.();
             this._initialLoad();
         });
 
@@ -137,4 +139,8 @@ export class LinkedinExtractor implements JobExtractor {
     onJobFind(callback: (data: extractedJobPayload) => void) {
         this.onJobFindCallBack = callback;
     }
+
+    onJobDeselect(callback: () => void) {
+        this.onJobDeselectCallBack = callback;
+    };
 }

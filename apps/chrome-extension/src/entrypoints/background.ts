@@ -7,5 +7,10 @@ export default defineBackground(() => {
       console.log("BACKGROUND - JOB DETECTED")
       return;
     }
+    if(message.type == 'JOB_DESELECT'){
+      storage.removeItem('session:detectedJob')
+      console.log("BACKGROUND - JOB DESELECTED")
+      return;
+    }
   })
 });
