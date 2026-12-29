@@ -2,6 +2,7 @@ import { xpathFirst } from "@/utils/xpath-finder";
 import { WaitFirstElement } from "../wait-element/wait-first-element";
 import type { extractedJobPayload, JobExtractor } from "./job-extractor";
 import { WaitElement } from "../wait-element/wait-element";
+import { $ } from "jquery";
 
 export class LinkedinExtractor implements JobExtractor {
     private onJobFindCallBack: ((data: extractedJobPayload) => void) | undefined = undefined;
@@ -22,37 +23,56 @@ export class LinkedinExtractor implements JobExtractor {
 
     matchURL = "*://*.linkedin.com/*";
     init() {
-        console.log("Linkedin extract initialized")
+        console.log("Linkedin extract initialized");
+
+        navigation.addEventListener("currententrychange", () => {
+            this._initialLoad();
+        });
+
+    };
+
+    private _initialLoad() {
         const jobsList = xpathFirst('//*[@id="workspace"]/div/div[2]/div/div[1]/div/div')
+        if (!jobsList.get(0)) {
+            console.warn("Job list not founded")
+            return;
+        }
         jobsList.on("click", (event) => {
             const target = event.target;
             if (!(target instanceof Element)) return;
 
             void this.sideMenuJobSelected();
         })
-    };
+
+        void this.sideMenuJobSelected();
+    }
 
     private WaitTitleUpdate(signal: AbortSignal) {
         return new Promise<JQuery<HTMLElement>>(async (resolve, reject) => {
-            signal.addEventListener("abort", () => {
+            const onAbort = () => {
                 observer.disconnect();
-                reject(reject(new DOMException("Aborted", "AbortError")))
-            }, { once: true })
+                reject(new DOMException("Aborted", "AbortError"))
+            };
+            signal.addEventListener("abort", onAbort, { once: true })
 
-            const observer = new MutationObserver(async () => {
-                const title = await WaitFirstElement([
+            const observer = new MutationObserver(() => {
+                const title = [
                     this.xpathSelectors.title,
                     this.xpathSelectors.title2
-                ], undefined, signal);
+                ]
+                    .map(path => xpathFirst(path))
+                    .find(element => element.length > 0);
 
-                const jobLink = title.attr("href")!
-                if (jobLink == this.lastJobLink) return;
+                const jobLink = title?.attr("href");
 
-                console.log("link updated", title.text())
+                if (!title || !jobLink || jobLink === this.lastJobLink) return;
+
                 observer.disconnect();
-                this.lastJobLink = jobLink
-                resolve(title)
-            })
+                signal.removeEventListener("abort", onAbort);
+
+                this.lastJobLink = jobLink;
+                resolve(title);
+            });
 
             const container = xpathFirst(this.xpathSelectors.container).get(0)!
             observer.observe(container, {
