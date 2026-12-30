@@ -760,6 +760,9 @@ components:
           type: string
           example: Software company
           nullable: true
+        rating:
+          type: number
+          example: 5
         applicationDate:
           format: date-time
           type: string
@@ -771,6 +774,7 @@ components:
       required:
         - title
         - companyName
+        - rating
         - applicationDate
         - id
         - kanbanStatus

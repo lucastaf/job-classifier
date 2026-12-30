@@ -1,41 +1,21 @@
 import { $ } from "jquery";
 import type { extractedJobPayload } from "../job-extractor";
-import { ShadowDomComponent } from "./shadow-dom-component";
-import { Rating } from "./rating";
-import { sendBrowserMessage } from "@/lib/browser-communication/send-browser-message";
+import { Rating } from "./core/rating";
+import { SubmitButton as CoreSubmitButton } from "./core/submit-button";
+import { ShadowDomComponent } from "./core/shadow-dom-component";
 
-export function SubmitButton(jobData: extractedJobPayload) {
-    let ratingNumber = 3;
-    const button = $("<button>", { type: "button" }).text("Submit Job");
-    const rating = Rating({
-        rating: 3, editable: true, onRatingChange: (rating) => {
-            ratingNumber = rating;
-        }
+export function SubmitButton(job: extractedJobPayload) {
+    let rating = 3;
+    let ratingComponent = Rating({ rating, editable: true, onRatingChange: (value) => { rating = value; } });
+    const button = CoreSubmitButton(job, () => rating, (createdJob) => {
+        rating = createdJob.rating;
+        const updatedRating = Rating({ rating, editable: false });
+        ratingComponent.replaceWith(updatedRating);
+        ratingComponent = updatedRating;
     });
-    const controls = $("<div>").addClass("job-submit-controls").append(button, rating);
-
-    const disableButton = (jobId: number) => {
-        button.text("Already created")
-        rating.remove()
-        button.off("click").on("click", () => {
-            window.open(
-                `${import.meta.env.VITE_FRONTEND_URL}/jobs/${jobId}`,
-                "_blank",
-            );
-        })
-    }
-
-    button.on("click", () => {
-        sendBrowserMessage({ type: "JOB_SUBMIT", job: { ...jobData, rating: ratingNumber } }).then((res) => {
-            disableButton(res.id)
-        })
-    })
-
-    sendBrowserMessage({ type: "JOB_GET_CREATED", jobLink: jobData.jobLink }).then((res) => {
-        if (res) {
-            disableButton(res.id)
-        }
-    })
-
+    const controls = $("<div>").addClass("job-submit-controls").append(
+        button,
+        ratingComponent,
+    );
     return ShadowDomComponent(controls);
 }

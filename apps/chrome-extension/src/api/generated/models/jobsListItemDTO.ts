@@ -11,6 +11,7 @@ export interface JobsListItemDTO {
   title: string;
   /** @nullable */
   companyName: string | null;
+  rating: number;
   applicationDate: string;
   id: number;
   kanbanStatus: JobKanbanDTO;

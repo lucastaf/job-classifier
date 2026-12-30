@@ -2,7 +2,6 @@ import { xpathFirst } from "@/utils/xpath-finder";
 import { WaitFirstElement } from "../wait-element/wait-first-element";
 import type { extractedJobPayload, JobExtractor } from "./job-extractor";
 import { WaitElement } from "../wait-element/wait-element";
-import { $ } from "jquery";
 import { SubmitButton } from "./components/submit-button";
 
 export class LinkedinExtractor implements JobExtractor {
@@ -162,7 +161,7 @@ export class LinkedinExtractor implements JobExtractor {
 
             //Append submit button
             const applyButton = xpathFirst(this.xpathSelectors.applyButton)
-            applyButton.append(SubmitButton(jobData))
+            applyButton.append(SubmitButton(jobData));
 
             //Dispatch callback
             this.onJobFindCallBack(jobData);

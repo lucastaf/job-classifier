@@ -15,7 +15,7 @@ export class JobsService {
 
     public async ListJobs(filters: JobListFilterDTO): Promise<JobsListItemDTO[]> {
         const result = await this.db.client.Jobs
-            .select("title", "companyName", "applicationDate", "id")
+            .select("title", "companyName", "applicationDate", "id", "rating")
             .where({
                 ...filters
             })

@@ -4,7 +4,7 @@ import { JobsBaseDTO } from "./jobs-base.dto.js";
 
 //Output DTO 
 
-export class JobsListItemDTO extends PickType(JobsBaseDTO, ["title", "companyName", "kanbanStatus", "applicationDate", "id"]) { }
+export class JobsListItemDTO extends PickType(JobsBaseDTO, ["title", "companyName", "kanbanStatus", "applicationDate", "id", "rating"]){ }
 
 export class JobItemOutputDTO extends OmitType(JobsBaseDTO, ["kanbanStatus", "jobSkills", "jobsHistories"]) { }
 
