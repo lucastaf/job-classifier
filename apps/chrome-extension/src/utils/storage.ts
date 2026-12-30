@@ -18,3 +18,7 @@ export const detectedJobStorage = storage.defineItem<extractedJobPayload>('sessi
 export const createdJobsHistoryStorage = storage.defineItem<JobItemOutputDTO[]>('session:createdJobHistory', {
     fallback: []
 })
+
+export const externalJobLinksStorage = storage.defineItem<Record<string, extractedJobPayload>>('local:externalJobLinks', {
+    fallback: {}
+})

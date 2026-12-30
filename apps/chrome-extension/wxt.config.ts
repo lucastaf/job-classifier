@@ -33,7 +33,7 @@ export default defineConfig({
     }
   },
   manifest: {
-    permissions: ['tabs', "storage"]
+    permissions: ['tabs', "storage", "webNavigation"]
   },
   srcDir: "src"
 });

@@ -21,8 +21,11 @@ export default defineContentScript({
     })
 
     extractor.onJobDeselect(() => {
-      sendBrowserMessage({type: "JOB_DESELECT"})
-      console.log("Job deselected")
+      sendBrowserMessage({ type: "JOB_DESELECT" })
+    })
+
+    extractor.onExternalLinkFind((url, data) => {
+      sendBrowserMessage({ type: "EXTERNAL_APPLY_LINK", url, job: data })
     })
 
   },

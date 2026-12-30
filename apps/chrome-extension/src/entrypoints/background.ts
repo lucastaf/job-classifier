@@ -24,6 +24,19 @@ export default defineBackground(() => {
           console.log(res)
           return res.data[0];
         })
+      case "EXTERNAL_APPLY_LINK":
+        console.log("BACKGROUND - EXTERNAL LINK SUBMITED")
+        return externalJobLinksStorage.getValue().then(async value => {
+          await externalJobLinksStorage.setValue({ ...value, [message.url]: message.job })
+          return { success: true }
+        })
+      case "CHECK_EXTERNAL_LINK":
+        return externalJobLinksStorage.getValue().then(value => value[message.url]);
     }
   })
+
+
+
+  console.log('[BG] Background iniciado!');
+
 });

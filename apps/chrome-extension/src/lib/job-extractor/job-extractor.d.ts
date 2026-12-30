@@ -12,4 +12,5 @@ export interface JobExtractor {
     init: () => void
     onJobFind: (callback: (data: extractedJobPayload) => void) => void
     onJobDeselect: (callback: () => void) => void
+    onExternalLinkFind: (callback: (url: string, jobData: extractedJobPayload) => void) => void
 }
