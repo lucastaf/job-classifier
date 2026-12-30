@@ -1,9 +1,20 @@
 import { xpathFirst } from "@/utils/xpath-finder";
-import { WaitFirstElement } from "../wait-element/wait-first-element";
-import type { extractedJobPayload, JobExtractor } from "./job-extractor";
 import { WaitElement } from "../wait-element/wait-element";
+import { WaitFirstElement } from "../wait-element/wait-first-element";
 import { SubmitButton } from "./components/submit-button";
+import type { extractedJobPayload, JobExtractor } from "./job-extractor";
 
+type LinkedinXpaths = {
+    title: string[],
+    companyName: string,
+    description: string[],
+    container: string,
+    scrollableContent: string,
+    applyButtonContainer: string,
+    externalApplyLink: string,
+    externalApplyButton: string,
+    dialogExternalApplyLink: string
+}
 export class LinkedinExtractor implements JobExtractor {
     private onJobFindCallBack: ((data: extractedJobPayload) => void) | undefined = undefined;
     private onJobDeselectCallBack: (() => void) | undefined = undefined;
@@ -11,20 +22,39 @@ export class LinkedinExtractor implements JobExtractor {
     private currentAbortController?: AbortController;
     private lastJobLink?: string;
 
-    private xpathSelectors = {
-        title: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[1]/div/div[2]/div/div[1]/div[2]/p/a',
-        title2: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[1]/div/div[2]/div/div[1]/div[2]/div/p/a[1]',
+    private sideMenuXpathSelectors: LinkedinXpaths = {
+        title: ['//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[1]/div/div[2]/div/div[1]/div[2]/p/a',
+            '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[1]/div/div[2]/div/div[1]/div[2]/div/p/a[1]'],
         companyName: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[1]/div/div[2]/div/div[1]/div[1]/div/a/div/p/span',
-        description: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[3]/div[3]/div/div/div[3]/span',
-        description2: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[3]/div[3]/div/div/p/span',
-        description3: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[2]/div[3]/div/div/div[3]/span',
-        description4: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[2]/div[3]/div/div/p/span',
+        description: ['//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[3]/div[3]/div/div/div[3]/span',
+            '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[3]/div[3]/div/div/p/span',
+            '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[2]/div[3]/div/div/div[3]/span',
+            '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[2]/div[3]/div/div/p/span'],
         container: '//*[@id="workspace"]/div/div[2]/div/div[2]',
         scrollableContent: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div',
-        applyButton: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[1]/div/div[2]/div/div[3]/div/div/div',
+        applyButtonContainer: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[1]/div/div[2]/div/div[3]/div/div/div',
         externalApplyLink: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[1]/div/div[2]/div/div[3]/div/div/div/div[1]/a',
         externalApplyButton: '//*[@id="workspace"]/div/div[2]/div/div[2]/div/div[2]/div/div/div/div[1]/div/div[2]/div/div[3]/div/div/div/div[1]/button',
         dialogExternalApplyLink: '//*[@id="root"]/dialog/div/div/div/div/div/div[2]/a'
+    }
+
+    private pageXpathSelectors: LinkedinXpaths = {
+        title: [
+            '//*[@id="workspace"]/div/div/section/div/div/div/div[2]/div/div/div[2]/div/div[1]/div[2]/div/p',
+            '//*[@id="workspace"]/div/div/section/div/div/div/div[2]/div/div/div[2]/div/div[1]/div[2]/p'
+        ],
+        description: [
+            '//*[@id="workspace"]/div/div/section/div/div/div/div[3]/div[3]/div/div/div/div[3]/span',
+            '//*[@id="workspace"]/div/div/section/div/div/div/div[3]/div[3]/div/div/div/p/span'
+        ],
+        companyName: '//*[@id="workspace"]/div/div/section/div/div/div/div[2]/div/div/div[2]/div/div[1]/div[1]/div/a/div/p/span',
+        container: '',
+        applyButtonContainer: '//*[@id="workspace"]/div/div/section/div/div/div/div[2]/div/div/div[2]/div/div[3]/div/div/div',
+        dialogExternalApplyLink: '//*[@id="root"]/dialog/div/div/div/div/div/div[2]/a',
+        externalApplyButton: '//*[@id="workspace"]/div/div/section/div/div/div/div[2]/div/div/div[2]/div/div[3]/div/div/div/div[1]/button',
+        externalApplyLink: '//*[@id="workspace"]/div/div/section/div/div/div/div[2]/div/div/div[2]/div/div[3]/div/div/div/div[1]/a',
+        scrollableContent: '//*[@id="workspace"]',
+
     }
 
     matchURL = "*://*.linkedin.com/*";
@@ -33,12 +63,13 @@ export class LinkedinExtractor implements JobExtractor {
 
         navigation.addEventListener("currententrychange", () => {
             this.onJobDeselectCallBack?.();
-            this._initialLoad();
+            this._sideMenuExtractorInit();
+            this._pageJobExtractorInit();
         });
 
     };
 
-    private _initialLoad() {
+    private _sideMenuExtractorInit() {
         const jobsList = xpathFirst('//*[@id="workspace"]/div/div[2]/div/div[1]/div/div')
         if (!jobsList.get(0)) {
             console.warn("Job list not founded")
@@ -54,6 +85,10 @@ export class LinkedinExtractor implements JobExtractor {
         void this.sideMenuJobSelected();
     }
 
+    private _pageJobExtractorInit() {
+        this.pageJobSelected();
+    }
+
     private _waitTitleUpdate(signal: AbortSignal) {
         return new Promise<JQuery<HTMLElement>>(async (resolve, reject) => {
             const onAbort = () => {
@@ -63,10 +98,7 @@ export class LinkedinExtractor implements JobExtractor {
             signal.addEventListener("abort", onAbort, { once: true })
 
             const observer = new MutationObserver(() => {
-                const title = [
-                    this.xpathSelectors.title,
-                    this.xpathSelectors.title2
-                ]
+                const title = this.sideMenuXpathSelectors.title
                     .map(path => xpathFirst(path))
                     .find(element => element.length > 0);
 
@@ -81,7 +113,7 @@ export class LinkedinExtractor implements JobExtractor {
                 resolve(title);
             });
 
-            const container = xpathFirst(this.xpathSelectors.container).get(0)!
+            const container = xpathFirst(this.sideMenuXpathSelectors.container).get(0)!
             observer.observe(container, {
                 childList: true,
                 subtree: true
@@ -94,6 +126,41 @@ export class LinkedinExtractor implements JobExtractor {
         return urlObj.searchParams.get("url")!
     }
 
+    private async _getDescription(selector: LinkedinXpaths, signal?: AbortSignal) {
+        const description = await WaitFirstElement(
+            selector.description, undefined, signal);
+        if (signal?.aborted) throw new DOMException("Aborted");
+
+        const button = description.find("button").first().get(0);
+        button?.click();
+
+        const cleanDescription = description.clone();
+        cleanDescription.find("button").remove();
+
+        //Scroll back to top
+        const scrollableContent = xpathFirst(selector.scrollableContent);
+        scrollableContent.animate({
+            scrollTop: 0
+        }, 25)
+
+        return cleanDescription.html()!;
+    }
+
+    private async _dispatchExternalLinkFounded(selector: LinkedinXpaths, jobData: extractedJobPayload, signal?: AbortSignal,) {
+        //Dispath external link callback
+        const externalApplyLink = xpathFirst(selector.externalApplyLink)
+        if (externalApplyLink.get(0)) {
+            this.onExternalLinkFindCallBack?.(this._extractJobUrlFromLinkedinRedirect(externalApplyLink.attr("href")!), jobData)
+        } else {
+            const externalApplyButton = xpathFirst(selector.externalApplyButton)
+            if (externalApplyButton.get(0)) {
+                externalApplyButton.on("click", async () => {
+                    const externalApplyLink = await WaitElement(selector.dialogExternalApplyLink, signal)
+                    this.onExternalLinkFindCallBack?.(this._extractJobUrlFromLinkedinRedirect(externalApplyLink.attr("href")!), jobData)
+                })
+            }
+        }
+    }
 
 
     private async sideMenuJobSelected() {
@@ -104,40 +171,19 @@ export class LinkedinExtractor implements JobExtractor {
         const { signal } = abortController;
 
         try {
-            //Wait title to change
             const title = await this._waitTitleUpdate(signal);
             if (signal.aborted) return;
-            //Get other fields
-            const companyName = xpathFirst(this.xpathSelectors.companyName);
-
-            const description = await WaitFirstElement([
-                this.xpathSelectors.description,
-                this.xpathSelectors.description2,
-                this.xpathSelectors.description3,
-                this.xpathSelectors.description4
-            ], undefined, signal);
-            if (signal.aborted) return;
-
-            const button = description.find("button").first().get(0);
-            button?.click();
-
-            const cleanDescription = description.clone();
-            cleanDescription.find("button").remove();
-
-            //Scroll back to top
-            const scrollableContent = xpathFirst(this.xpathSelectors.scrollableContent);
-            scrollableContent.animate({
-                scrollTop: 0
-            }, 25)
+            const description = await this._getDescription(this.sideMenuXpathSelectors, signal);
 
 
+            const companyName = xpathFirst(this.sideMenuXpathSelectors.companyName);
             const jobLink = title.attr("href")!;
             const url = new URL(jobLink)
             const cleanURL = url.origin + url.pathname;
             const jobTitle = title.text().trim();
 
             const jobData = {
-                description: cleanDescription.html(),
+                description: description,
                 companyName: companyName.text(),
                 jobLink: cleanURL,
                 title: jobTitle
@@ -145,22 +191,10 @@ export class LinkedinExtractor implements JobExtractor {
 
             if (signal.aborted) return;
 
-            //Dispath external link callback
-            const externalApplyLink = xpathFirst(this.xpathSelectors.externalApplyLink)
-            if (externalApplyLink.get(0)) {
-                this.onExternalLinkFindCallBack?.(this._extractJobUrlFromLinkedinRedirect(externalApplyLink.attr("href")!), jobData)
-            } else {
-                const externalApplyButton = xpathFirst(this.xpathSelectors.externalApplyButton)
-                if (externalApplyButton.get(0)) {
-                    externalApplyButton.on("click", async () => {
-                        const externalApplyLink = await WaitElement(this.xpathSelectors.dialogExternalApplyLink, signal)
-                        this.onExternalLinkFindCallBack?.(this._extractJobUrlFromLinkedinRedirect(externalApplyLink.attr("href")!), jobData)
-                    })
-                }
-            }
+            this._dispatchExternalLinkFounded(this.sideMenuXpathSelectors, jobData, signal)
 
             //Append submit button
-            const applyButton = xpathFirst(this.xpathSelectors.applyButton)
+            const applyButton = xpathFirst(this.sideMenuXpathSelectors.applyButtonContainer)
             applyButton.append(SubmitButton(jobData));
 
             //Dispatch callback
@@ -170,6 +204,35 @@ export class LinkedinExtractor implements JobExtractor {
         } finally {
             if (this.currentAbortController === abortController) this.currentAbortController = undefined;
         }
+    }
+
+    private async pageJobSelected() {
+        if (!this.onJobFindCallBack) return;
+        const title = await WaitFirstElement(this.pageXpathSelectors.title);
+        const description = await this._getDescription(this.pageXpathSelectors);
+        
+        
+        const companyName = xpathFirst(this.pageXpathSelectors.companyName);
+        const jobLink = window.location.href;
+        const url = new URL(jobLink)
+        const cleanURL = url.origin + url.pathname;
+        const jobTitle = title.text().trim();
+        
+        const jobData = {
+            description: description,
+            companyName: companyName.text(),
+            jobLink: cleanURL,
+            title: jobTitle
+        };
+
+        this._dispatchExternalLinkFounded(this.pageXpathSelectors, jobData)
+
+        //Append submit button
+        const applyButton = xpathFirst(this.pageXpathSelectors.applyButtonContainer)
+        applyButton.append(SubmitButton(jobData));
+
+        //Dispatch callback
+        this.onJobFindCallBack(jobData);
     }
 
     onJobFind(callback: (data: extractedJobPayload) => void) {
