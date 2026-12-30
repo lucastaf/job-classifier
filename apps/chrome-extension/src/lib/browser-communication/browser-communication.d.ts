@@ -33,16 +33,15 @@ type externalLinkReady = {
     url: string
 }
 
-export type browserMessageType = jobCreatedMessage | jobDeselectedMessage | jobSubmitMessage | jobGetIsCreated | externalApplyLinkFounded | externalApplyLinkEntered | externalLinkReady;
+export type browserMessageType = jobCreatedMessage | jobDeselectedMessage | jobSubmitMessage | jobGetIsCreated | externalApplyLinkFounded | externalLinkReady;
 
 type BrowserResponseMap = {
     JOB_DETECTED: { success: true },
     JOB_DESELECT: { success: true },
     JOB_SUBMIT: Awaited<jobsControllerCreateJobResponseSuccess>["data"]
     JOB_GET_CREATED: Awaited<JobsListItemDTO | undefined>,
-    EXTERNAL_APPLY_LINK: { success: true }
-    EXTERNAL_LINK_ENTERED: { success: true }
-    EXTERNAL_LINK_READY: extractedJobPayload | undefined
+    EXTERNAL_APPLY_LINK: { success: true },
+    CHECK_EXTERNAL_LINK: extractedJobPayload | undefined
 }
 
 export type BrowserResponse<T extends browserMessageType> =
