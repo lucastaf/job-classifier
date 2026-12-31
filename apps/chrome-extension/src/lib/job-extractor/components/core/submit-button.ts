@@ -10,7 +10,7 @@ export function SubmitButton(
     getRating: () => number = () => 3,
     onJobCreated?: (job: SubmittedJob) => void,
 ) {
-    const button = $("<button>", { type: "button" }).text("Submit Job").prop("disabled", true);
+    const button = $("<button>", { type: "button" }).text("Submit Job").prop("disabled", true).attr("id", "extractor-job-submit");
     let jobId: number | undefined;
 
     function showCreated(job: SubmittedJob) {
@@ -27,7 +27,11 @@ export function SubmitButton(
         button.prop("disabled", true).text("Submitting...");
         try {
             const result = await sendBrowserMessage({ type: "JOB_SUBMIT", job: { ...jobData, rating: getRating() } });
-            showCreated(result);
+            if (result.id) {
+                showCreated(result);
+            } else {
+                button.text("Error")
+            }
         } catch {
             button.text("Submit Job").prop("disabled", false).attr("title", "Could not submit. Try again.");
         }

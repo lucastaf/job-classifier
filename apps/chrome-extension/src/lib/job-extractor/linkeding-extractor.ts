@@ -3,6 +3,7 @@ import { WaitElement } from "../wait-element/wait-element";
 import { WaitFirstElement } from "../wait-element/wait-first-element";
 import { SubmitButton } from "./components/submit-button";
 import type { extractedJobPayload, JobExtractor } from "./job-extractor";
+import { $ } from "jquery";
 
 type LinkedinXpaths = {
     title: string[],
@@ -61,15 +62,16 @@ export class LinkedinExtractor implements JobExtractor {
     init() {
         console.log("Linkedin extract initialized");
 
-        navigation.addEventListener("currententrychange", () => {
+        navigation.addEventListener("currententrychange", (e) => {
             this.onJobDeselectCallBack?.();
             this._sideMenuExtractorInit();
-            this._pageJobExtractorInit();
+            this._pageJobExtractorInit(e);
         });
 
     };
 
     private _sideMenuExtractorInit() {
+        if (!window.location.href.startsWith("https://www.linkedin.com/jobs/search-results")) return;
         const jobsList = xpathFirst('//*[@id="workspace"]/div/div[2]/div/div[1]/div/div')
         if (!jobsList.get(0)) {
             console.warn("Job list not founded")
@@ -85,8 +87,13 @@ export class LinkedinExtractor implements JobExtractor {
         void this.sideMenuJobSelected();
     }
 
-    private _pageJobExtractorInit() {
-        this.pageJobSelected();
+    private _pageJobExtractorInit(e: NavigationCurrentEntryChangeEvent) {
+        if (!window.location.href.startsWith("https://www.linkedin.com/jobs/view")) return;
+        const button = $("#extractor-job-submit").get(0)
+        if (!button) {
+            this.pageJobSelected();
+        }
+
     }
 
     private _waitTitleUpdate(signal: AbortSignal) {
@@ -207,17 +214,23 @@ export class LinkedinExtractor implements JobExtractor {
     }
 
     private async pageJobSelected() {
+        this.currentAbortController?.abort();
+        const abortController = new AbortController();
+        this.currentAbortController = abortController;
         if (!this.onJobFindCallBack) return;
+        const { signal } = abortController;
         const title = await WaitFirstElement(this.pageXpathSelectors.title);
         const description = await this._getDescription(this.pageXpathSelectors);
-        
-        
+        if (signal.aborted) return;
+
+
         const companyName = xpathFirst(this.pageXpathSelectors.companyName);
         const jobLink = window.location.href;
         const url = new URL(jobLink)
         const cleanURL = url.origin + url.pathname;
         const jobTitle = title.text().trim();
-        
+        if (signal.aborted) return;
+
         const jobData = {
             description: description,
             companyName: companyName.text(),
@@ -226,6 +239,7 @@ export class LinkedinExtractor implements JobExtractor {
         };
 
         this._dispatchExternalLinkFounded(this.pageXpathSelectors, jobData)
+        if (signal.aborted) return;
 
         //Append submit button
         const applyButton = xpathFirst(this.pageXpathSelectors.applyButtonContainer)
