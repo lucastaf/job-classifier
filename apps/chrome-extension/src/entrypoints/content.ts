@@ -1,8 +1,9 @@
 import { sendBrowserMessage } from "@/lib/browser-communication/send-browser-message";
+import { IndeedExtractor } from "@/lib/job-extractor/indeed-extractor";
 import type { JobExtractor } from "@/lib/job-extractor/job-extractor";
 import { LinkedinExtractor } from "@/lib/job-extractor/linkeding-extractor";
 
-const extractors: JobExtractor[] = [new LinkedinExtractor] as const;
+const extractors: JobExtractor[] = [new LinkedinExtractor, new IndeedExtractor] as const;
 
 export default defineContentScript({
   matches: extractors.map(extractor => extractor.matchURL),

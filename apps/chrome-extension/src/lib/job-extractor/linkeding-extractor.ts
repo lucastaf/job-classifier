@@ -2,7 +2,7 @@ import { xpathFirst } from "@/utils/xpath-finder";
 import { WaitElement } from "../wait-element/wait-element";
 import { WaitFirstElement } from "../wait-element/wait-first-element";
 import { SubmitButton } from "./components/submit-button";
-import type { extractedJobPayload, JobExtractor } from "./job-extractor";
+import { JobExtractorBase, type extractedJobPayload, type JobExtractor } from "./job-extractor";
 import { $ } from "jquery";
 
 type LinkedinXpaths = {
@@ -16,10 +16,7 @@ type LinkedinXpaths = {
     externalApplyButton: string,
     dialogExternalApplyLink: string
 }
-export class LinkedinExtractor implements JobExtractor {
-    private onJobFindCallBack: ((data: extractedJobPayload) => void) | undefined = undefined;
-    private onJobDeselectCallBack: (() => void) | undefined = undefined;
-    private onExternalLinkFindCallBack: ((url: string, jobData: extractedJobPayload) => void) | undefined = undefined
+export class LinkedinExtractor extends JobExtractorBase implements JobExtractor {
     private currentAbortController?: AbortController;
     private lastJobLink?: string;
 
@@ -248,16 +245,4 @@ export class LinkedinExtractor implements JobExtractor {
         //Dispatch callback
         this.onJobFindCallBack(jobData);
     }
-
-    onJobFind(callback: (data: extractedJobPayload) => void) {
-        this.onJobFindCallBack = callback;
-    }
-
-    onJobDeselect(callback: () => void) {
-        this.onJobDeselectCallBack = callback;
-    };
-
-    onExternalLinkFind(callback: (url: string, jobData: extractedJobPayload) => void) {
-        this.onExternalLinkFindCallBack = callback;
-    };
 }
